@@ -85,6 +85,7 @@ function App() {
       <Router>
         <Header openLogin={() => setIsLoginOpen(true)} />
         <SideDrawer openLogin={() => setIsLoginOpen(true)} />
+          <main>
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/tab" element={<Tab />} />
@@ -93,6 +94,7 @@ function App() {
             <Route path="/learning/step/:step" element={<LearningStep />} />
             <Route path="/about-me" element={<AboutMe />} />
           </Routes>
+          </main>
         </Router>
         <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
         <IosInstallPrompt />
