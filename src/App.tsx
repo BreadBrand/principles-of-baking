@@ -10,6 +10,7 @@ import LearningStep from './Components/LearningStep/learningStep';
 import AboutMe from './Components/AboutMe/aboutMe';
 import { BrowserRouter as Router, Route, Routes } from 'react-router';
 import { LoginModal } from './Components/Login/Login';
+import LoginRoute from './Components/Login/LoginRoute';
 import { Toast } from './Components/Toast/Toast';
 import { useAuth } from './Context/AuthContext';
 import { useToast } from './Hooks/useToast';
@@ -83,8 +84,8 @@ function App() {
       <InstallPromptProvider>
       <DrawerProvider>
       <Router>
-        <Header openLogin={() => setIsLoginOpen(true)} />
-        <SideDrawer openLogin={() => setIsLoginOpen(true)} />
+        <Header />
+        <SideDrawer />
           <main>
           <Routes>
             <Route path="/" element={<Landing />} />
@@ -93,6 +94,7 @@ function App() {
             <Route path="/learn" element={<GetStarted />} />
             <Route path="/learning/step/:step" element={<LearningStep />} />
             <Route path="/about-me" element={<AboutMe />} />
+            <Route path="/login" element={<LoginRoute openLogin={() => setIsLoginOpen(true)} />} />
           </Routes>
           </main>
         </Router>

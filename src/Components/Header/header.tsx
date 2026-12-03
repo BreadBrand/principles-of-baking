@@ -13,11 +13,7 @@ import OfflineIndicator from '../OfflineIndicator/offlineIndicator';
 import { SYMBOLS } from '../../Constants/untranslated';
 import { useInstallPromptContext } from '../../Context/InstallPromptContext';
 
-type HeaderProps = {
-  openLogin: () => void;
-}
-
-const Header = ({ openLogin }: HeaderProps) => {
+const Header = () => {
   const { user } = useAuth();
   const intl = useIntl();
   const { openDrawer, closeDrawer, openRecipeDrawer, selectedId, activeTab } = useDrawer();
@@ -63,22 +59,18 @@ const Header = ({ openLogin }: HeaderProps) => {
             </Button>
           )}
           <LanguageSelect className="headerLanguageSelect" />
-          <Button
-            className="loginButton"
-            style={{ justifySelf: "flex-end" }}
-            onClick={() => {
-              closeDrawer();
-              if (user) {
+          {user && (
+            <Button
+              className="loginButton"
+              style={{ justifySelf: "flex-end" }}
+              onClick={() => {
+                closeDrawer();
                 handleLogout();
-              } else {
-                openLogin();
-              }
-            }}
-          >
-            {user
-              ? intl.formatMessage({ id: "header.logout", defaultMessage: "Logout" })
-              : intl.formatMessage({ id: "header.login", defaultMessage: "Login" })}
-          </Button>
+              }}
+            >
+              {intl.formatMessage({ id: "header.logout", defaultMessage: "Logout" })}
+            </Button>
+          )}
         </div>
         <div className="mobileButtons">
           <button

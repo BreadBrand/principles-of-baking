@@ -10,10 +10,7 @@ import { useInstallPromptContext } from "../../Context/InstallPromptContext";
 import "./sideDrawer.css";
 import { SYMBOLS } from "../../Constants/untranslated";
 
-type SideDrawerProps = {
-  openLogin: () => void;
-};
-const SideDrawer = ({ openLogin }: SideDrawerProps) => {
+const SideDrawer = () => {
   const { isDrawerOpen, closeDrawer } = useDrawer();
   const { user } = useAuth();
   const intl = useIntl();
@@ -60,21 +57,17 @@ const SideDrawer = ({ openLogin }: SideDrawerProps) => {
               <FormattedMessage id="sideDrawer.install" defaultMessage="Install App" />
             </Button>
           )}
-          <Button
-            style={{ alignSelf: "flex-start" }}
-            onClick={() => {
-              closeDrawer();
-              if (user) {
+          {user && (
+            <Button
+              style={{ alignSelf: "flex-start" }}
+              onClick={() => {
+                closeDrawer();
                 handleLogout();
-              } else {
-                openLogin();
-              }
-            }}
-          >
-            {user
-              ? intl.formatMessage({ id: "sideDrawer.logout", defaultMessage: "Logout" })
-              : intl.formatMessage({ id: "sideDrawer.login", defaultMessage: "Login" })}
-          </Button>
+              }}
+            >
+              {intl.formatMessage({ id: "sideDrawer.logout", defaultMessage: "Logout" })}
+            </Button>
+          )}
         </div>
         <button
           className="closeDrawerButton"
