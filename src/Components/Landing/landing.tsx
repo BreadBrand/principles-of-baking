@@ -8,7 +8,17 @@ const Landing = () => {
 
   return (
     <div className="landingContainer">
-      <div className="heroImage" />
+      <img
+        className="heroImage"
+        src="/images/hero-1280.webp"
+        srcSet="/images/hero-640.webp 640w, /images/hero-1280.webp 1280w, /images/hero-1920.webp 1920w"
+        sizes="100vw"
+        width={1280}
+        height={1673}
+        alt=""
+        fetchPriority="high"
+        decoding="async"
+      />
       <div className="heroText">
         <h1><FormattedMessage id="landing.heroTitle" defaultMessage="Learn to make your own bread" /></h1>
         <h2><FormattedMessage id="landing.heroSubtitle" defaultMessage="Making your own bread isn't as complicated as you might think." /></h2>

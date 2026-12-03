@@ -8,6 +8,7 @@ import {
   GithubAuthProvider,
   GoogleAuthProvider,
   signInWithPopup,
+  browserPopupRedirectResolver,
   linkWithCredential,
 } from "firebase/auth";
 
@@ -58,7 +59,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   const handleGithubLogin = async () => {
     const provider = new GithubAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
+      await signInWithPopup(auth, provider, browserPopupRedirectResolver);
       onClose();
     } catch (error) {
       if (!(error instanceof FirebaseError)) {
@@ -77,7 +78,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
         const googleProvider = new GoogleAuthProvider();
         try {
-          const result = await signInWithPopup(auth, googleProvider);
+          const result = await signInWithPopup(auth, googleProvider, browserPopupRedirectResolver);
           await linkWithCredential(result.user, pendingCred);
           onClose();
         } catch (linkError) {
@@ -92,7 +93,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   const handleGoogleLogin = async () => {
     const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
+      await signInWithPopup(auth, provider, browserPopupRedirectResolver);
       onClose();
     } catch (error) {
       console.error("Google login error: ", error);

@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
       react(),
       VitePWA({
         registerType: 'autoUpdate',
+        injectRegister: 'inline',
         includeAssets: ['bread_favicon.svg', 'logo_favicon.svg'],
         manifest: {
           name: 'The Bread Machine',
@@ -42,7 +43,7 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+          globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
           // react-router client routes (e.g. /tab, /learn/step/2) are not real
           // files — without this, reloading one of those routes offline gets a
           // network error instead of falling back to the cached SPA shell.
@@ -53,6 +54,9 @@ export default defineConfig(({ mode }) => {
         },
       }),
     ],
+    build: {
+      sourcemap: true,
+    },
     server: {
       proxy: {
         '/api': {
