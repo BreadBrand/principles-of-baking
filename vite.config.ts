@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: 'inline',
-        includeAssets: ['bread_favicon.svg', 'logo_favicon.svg'],
+        includeAssets: ['logo_favicon.svg'],
         manifest: {
           name: 'The Bread Machine',
           short_name: 'Bread Machine',
