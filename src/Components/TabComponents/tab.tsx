@@ -7,6 +7,7 @@ import RecipeSchedule from "../RecipeSchedule/recipeSchedule";
 import "./tab.css";
 import { useIntl } from "react-intl";
 import { useAuth } from "../../Context/AuthContext";
+import { useIsOwner } from "../../Hooks/useIsOwner";
 import CopyPasteInputForm from "../CopyPasteInputForm/copyPasteInputForm";
 import RecipeExplorer from "../RecipeExplorer/recipeExplorer";
 import { useDrawer } from "../../Context/DrawerContext";
@@ -14,6 +15,7 @@ import { useDrawer } from "../../Context/DrawerContext";
 const Tab = () => {
   const { activeTab, setActiveTab } = useDrawer();
   const { user } = useAuth();
+  const isOwner = useIsOwner();
   const intl = useIntl();
   const tabListRef = useRef<HTMLDivElement>(null);
 
@@ -30,8 +32,8 @@ const Tab = () => {
         <TabNavItem id="tab1" title={intl.formatMessage({ id: "tab.recipeView", defaultMessage: "Recipe view" })} activeTab={activeTab} setActiveTab={setActiveTab} />
         <TabNavItem id="tab2" title={intl.formatMessage({ id: "tab.scale", defaultMessage: "Scale Bread Recipe" })} activeTab={activeTab} setActiveTab={setActiveTab} />
         <TabNavItem id="tab3" title={intl.formatMessage({ id: "tab.waterTemp", defaultMessage: "Calculate Water Temp" })} activeTab={activeTab} setActiveTab={setActiveTab} />
-        {user && <TabNavItem id="tab4" title={intl.formatMessage({ id: "tab.scheduler", defaultMessage: "Scheduler" })} activeTab={activeTab} setActiveTab={setActiveTab} />}
-        {user && <TabNavItem id="tab5" title={intl.formatMessage({ id: "tab.addRecipe", defaultMessage: "Add Recipe" })} activeTab={activeTab} setActiveTab={setActiveTab} />}
+        {isOwner && <TabNavItem id="tab4" title={intl.formatMessage({ id: "tab.scheduler", defaultMessage: "Scheduler" })} activeTab={activeTab} setActiveTab={setActiveTab} />}
+        {isOwner && <TabNavItem id="tab5" title={intl.formatMessage({ id: "tab.addRecipe", defaultMessage: "Add Recipe" })} activeTab={activeTab} setActiveTab={setActiveTab} />}
       </div>
       </div>
       <div className="layout">
@@ -44,12 +46,12 @@ const Tab = () => {
         <TabContent id="tab3" activeTab={activeTab}>
           <CalcDoughTemp />
         </TabContent>
-        {user && 
+        {isOwner && 
           <TabContent id="tab4" activeTab={activeTab}>
             <RecipeSchedule />
           </TabContent>
         }
-        {user &&
+        {isOwner &&
           <TabContent id="tab5" activeTab={activeTab}>
             <CopyPasteInputForm />
           </TabContent>
