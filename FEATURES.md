@@ -1,0 +1,56 @@
+# Feature Map
+
+Where each user-facing feature lives and what state it is in. Architecture and patterns are in `CLAUDE.md`; this file answers "where is X?" and "is X built?".
+
+Status: **shipped** works end to end, **partial** works but has a known gap, **stub** UI exists with no behavior behind it, **not built** has no frontend yet but nothing blocks it, **blocked** waits on the backend (`/home/bash/Dev/breadmachine`).
+
+## Recipes
+
+| Feature | Status | Entry points | Notes |
+|---|---|---|---|
+| Browse and search recipes | shipped | `RecipeExplorer`, `RecipeCard`, `RecipeDrawer`, `Hooks/useRecipeFilter.ts` | Search covers title, description, ingredients, instructions and tags. Mobile uses the drawer, desktop an inline panel. |
+| Recipe detail view | shipped | `RecipeDetailView`, `Utility/groupByPhase.ts`, `Utility/formatRecipeMeta.ts` | Unit toggle (g / cups) and yeast toggle live here. |
+| Shareable recipe link | shipped | `Hooks/useSyncRecipeUrl.ts`, route `/tab/recipes/:id` | Resolved from the already-fetched list in `RecipeContext`, not from `GET /api/recipes/{id}`. |
+| Dry yeast to sourdough conversion | shipped | `YeastToggle`, `Hooks/useConvertYeast.ts`, `Utility/ingredientMatchers.ts` | Toggle only appears when the recipe has water and yeast or starter. Name matching is substring-based. |
+| Unit display (g, cups, tbsp, tsp) | shipped | `UnitToggle`, `Utility/formatIngredientDisplay.ts`, `Utility/constants.ts` | All displayed quantities go through this pipeline. |
+| Tag filter UI | not built | `Hooks/useRecipeFilter.ts` | Tags feed text search only. No filter-by-tag UI exists. |
+| Edit recipe | blocked | none | Backend has no update endpoint. |
+| Delete recipe | not built | none | Backend `DELETE /api/recipes/{id}` works and checks ownership; no UI calls it. |
+
+## Tools (`/tab`)
+
+| Feature | Status | Entry points | Notes |
+|---|---|---|---|
+| Scale recipe by dough weight | shipped | `ScaleBreadRecipe`, `Utility/scaleRecipe.ts` | Runs fully client-side, so it works offline. |
+| Save scaled recipe as PDF | partial | `ScaleBreadRecipe` | Uses `window.print()`; there is no generated PDF. |
+| Water temperature calculator | shipped | `CalcDoughTemp` | |
+| Scheduler | stub | `RecipeSchedule`, `Calendar`, `Hooks/UseSelectedMonth.ts` | Owner only. Recipe picker and month calendar render; clicking a day only logs to the console. Nothing is computed or saved. |
+| Add recipe by pasting text | shipped | `CopyPasteInputForm`, `RecipePreviewModal`, `Hooks/useParseRecipe.ts`, `Hooks/UseCreateRecipe.ts` | Owner only. Parse, review and edit in the modal, then save. "Enter manually" is the fallback when parsing fails. |
+| Parse confidence score | partial | `RecipePreviewModal` | Score is the backend's naive heuristic. |
+
+## Access and accounts
+
+| Feature | Status | Entry points | Notes |
+|---|---|---|---|
+| Login (email, Google, GitHub) | shipped | `Login`, `Context/AuthProvider.tsx`, `firebase.ts` | New `signInWithPopup` calls must pass `browserPopupRedirectResolver` (see `docs/decisions.md`). |
+| Owner-only tools | shipped | `Hooks/useIsOwner.ts`, `TabComponents/tab.tsx` | Scheduler and Add Recipe tabs render only when the user's uid equals `VITE_OWNER_UID`. |
+
+## Site and app shell
+
+| Feature | Status | Entry points | Notes |
+|---|---|---|---|
+| Landing page | shipped | `Landing`, `public/images/hero-*.webp` | Hero is a preloaded WebP `srcset`. |
+| Learning flow | shipped | `GetStarted`, `LearningStep`, `LearningStep/Step1`..`Step4`, `LearningFooter` | Routes `/learn` and `/learning/step/:step`. |
+| About page | shipped | `AboutMe` | |
+| Translations | shipped | `src/i18n/`, `src/i18n/locales/*.json` | en, es, fr, de, it, pt-BR, ja, zh-Hans. English loads eagerly, the rest lazily. New strings need an `id` and `defaultMessage`. |
+| Responsive header and side menu | shipped | `Header`, `SideDrawer`, `Context/DrawerProvider.tsx`, `Constants/breakpoints.ts` | Header collapses at 1100px, mobile layout at 480px; the pixel values are duplicated in `header.css`. |
+| Install as app (PWA) | shipped | `vite.config.ts` (`VitePWA`), `Hooks/useInstallPrompt.ts`, `Hooks/useIosInstallPrompt.ts`, `IosInstallPrompt` | |
+| Offline recipe viewing | shipped | `Utility/recipeCache.ts`, `Hooks/UseFetchRecipes.ts`, `Hooks/useOnlineStatus.ts`, `OfflineIndicator` | Last fetched list is cached in `localStorage`. Adding recipes needs a connection. |
+| SEO files | shipped | `public/sitemap.xml`, `public/robots.txt` | Sitemap is hand-written; a new route or learning step needs a manual entry. |
+
+## Known open issues
+
+- Recipes saved with the old "Tbls" unit still have grams stored at 1x instead of 15x; only new and edited recipes are normalized. Needs a backfill script.
+- Parse confidence is a naive heuristic, not a diff against the source text.
+- The secondary button variant fails contrast and is still to be redesigned.
+- French with the Install App button overflows the header between 1100px and about 1230px.
