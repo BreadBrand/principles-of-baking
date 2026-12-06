@@ -83,9 +83,12 @@ function App() {
       <InstallPromptProvider>
       <DrawerProvider>
       <Router>
+        <a className="skipLink" href="#main-content">
+          {intl.formatMessage({ id: "app.skipToContent", defaultMessage: "Skip to main content" })}
+        </a>
         <Header openLogin={() => setIsLoginOpen(true)} />
         <SideDrawer openLogin={() => setIsLoginOpen(true)} />
-          <main>
+          <main id="main-content" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/tab" element={<Tab />} />

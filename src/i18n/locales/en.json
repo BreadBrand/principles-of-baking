@@ -10,6 +10,7 @@
   "app.fetchError": "Error fetching recipes.",
   "app.friend": "friend",
   "app.loggedOut": "You have logged out.",
+  "app.skipToContent": "Skip to main content",
   "app.welcome": "Welcome, {name}!",
   "calcDoughTemp.calculate": "Calculate",
   "calcDoughTemp.desiredLabel": "Desired dough temp",

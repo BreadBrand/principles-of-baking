@@ -57,3 +57,28 @@ body {
     align-items: center;
   }
 }
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1100;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background-color: var(--accent-color);
+  color: #2a1f14;
+  font-size: 1rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+  color: #2a1f14;
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+#main-content:focus {
+  outline: none;
+}
