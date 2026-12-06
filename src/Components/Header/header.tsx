@@ -12,6 +12,7 @@ import LanguageSelect from '../LanguageSelect/languageSelect';
 import OfflineIndicator from '../OfflineIndicator/offlineIndicator';
 import { SYMBOLS } from '../../Constants/untranslated';
 import { useInstallPromptContext } from '../../Context/InstallPromptContext';
+import { routeSection, type RouteSection } from '../../Utility/routeSection';
 
 type HeaderProps = {
   openLogin: () => void;
@@ -26,6 +27,8 @@ const Header = ({ openLogin }: HeaderProps) => {
   // latter when a recipe is selected) -- a strict "/tab" match would hide
   // the mobile drawer-reopen button as soon as a recipe was selected.
   const isTabPage = location.pathname.startsWith("/tab");
+  const section = routeSection(location.pathname);
+  const currentIf = (target: RouteSection) => (section === target ? "page" : undefined);
   const { canInstall, promptInstall } = useInstallPromptContext();
 
   const handleLogout = async () => {
@@ -45,13 +48,13 @@ const Header = ({ openLogin }: HeaderProps) => {
           </Link>
           <OfflineIndicator />
           <nav className="navLinks">
-            <Link to="/learn">
+            <Link to="/learn" aria-current={currentIf("learn")}>
               <FormattedMessage id="header.learn" defaultMessage="Learn how to bake" />
             </Link>
-            <Link to="/tab">
+            <Link to="/tab" aria-current={currentIf("tab")}>
               <FormattedMessage id="header.recipes" defaultMessage="Recipes and more" />
             </Link>
-            <Link to="/about-me">
+            <Link to="/about-me" aria-current={currentIf("about")}>
               <FormattedMessage id="header.about" defaultMessage="About me" />
             </Link>
           </nav>

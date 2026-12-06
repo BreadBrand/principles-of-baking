@@ -11,6 +11,7 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   overflow: visible;
+  view-transition-name: site-header;
 }
 
 .navContainer {
@@ -66,7 +67,8 @@
 }
 
 .navLinks a:hover,
-.navLinks a:focus-visible {
+.navLinks a:focus-visible,
+.navLinks a[aria-current="page"] {
   color: var(--accent-color);
   background-size: 100% 2px;
 }
