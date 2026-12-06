@@ -141,6 +141,8 @@
 
   .hamburgerButton {
     display: block;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .mobileButtons {
@@ -162,6 +164,11 @@
     width: 100%;
     justify-content: space-between;
     align-items: center;
+  }
+
+  .logo img {
+    width: 56px;
+    height: 56px;
   }
 
   .recipesButton {
