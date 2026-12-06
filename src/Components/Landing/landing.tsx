@@ -37,7 +37,7 @@ const Landing = () => {
       </div>
       </div>
       <div className="underViewContainer">
-        <h1><FormattedMessage id="landing.welcomeTitle" defaultMessage="Welcome to the Bread Machine" /></h1>
+        <h2><FormattedMessage id="landing.welcomeTitle" defaultMessage="Welcome to the Bread Machine" /></h2>
         <p><FormattedMessage id="landing.welcomeText" defaultMessage="An app to help you scale your bread recipes and help you experiment!" /></p>
         {canInstall && (
           <Button className="landingInstallButton" onClick={promptInstall}>
