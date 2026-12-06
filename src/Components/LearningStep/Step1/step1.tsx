@@ -11,7 +11,7 @@ const Step1 = () => {
   return (
     <div className="stepContent">
       <p>
-        <FormattedMessage id="step1.intro" defaultMessage="This first lesson will cover bakers percentages. Bakers percentages are a way to express the ratio of ingredients in a recipe. Understanding bakers percentages will help you understand how to adjust a recipe to fit your needs. It also allows you to tweak a recipe you have to change the results you get to suit your tastes. It also allows you to create your own recipes." />
+        <FormattedMessage id="step1.intro" defaultMessage="This first lesson will cover baker's percentages. Baker's percentages are a way to express the ratio of ingredients in a recipe. Understanding baker's percentages will help you understand how to adjust a recipe to fit your needs. It also allows you to tweak a recipe you have to change the results you get to suit your tastes. It also allows you to create your own recipes." />
       </p>
 
       <h2><FormattedMessage id="step1.formulaTitle" defaultMessage="The Formula" /></h2>

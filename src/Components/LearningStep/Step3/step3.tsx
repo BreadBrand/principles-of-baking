@@ -36,7 +36,7 @@ const Step3 = () => {
         <FormattedMessage id="step3.bulk" defaultMessage="Bulk fermentation is the first fermentation that happens after the dough is mixed. This is when the dough doubles in size. This can take 1 to 2 hours depending on the temperature of the dough." />
       </p>
       <p>
-        <FormattedMessage id="step3.coldBulk" defaultMessage="Cold bulk fermentation is when the dough is placed in the refrigerator to ferment. This can take 8 to 24 hours depending on the temperature of the refrigerator. This is used to develop more flavor in the bread. and it can really help you make bread fit into your schedule." />
+        <FormattedMessage id="step3.coldBulk" defaultMessage="Cold bulk fermentation is when the dough is placed in the refrigerator to ferment. This can take 8 to 24 hours depending on the temperature of the refrigerator. This is used to develop more flavor in the bread, and it can really help you make bread fit into your schedule." />
       </p>
       <p>
         <FormattedMessage id="step3.final" defaultMessage="The final fermentation is the fermentation that happens after the dough is shaped. This is when the dough rises to the final size before baking. This can take 1 to 2 hours depending on the temperature of the dough." />
@@ -46,10 +46,10 @@ const Step3 = () => {
       <div className="pullQuote">
         <span className="sectionLabel"><FormattedMessage id="step3.fromBaker" defaultMessage="From the baker" /></span>
         <p>
-          <FormattedMessage id="step3.schedule" defaultMessage="A very common pattern I use is to mix the dough in the evening and let it bulk ferment in the refrigerator overnight. I wake up follow my normal morning routine and go to work. When I get home from work I shape the dough and let it rise while I make dinner. Then I bake the bread after dinner to enjoy a nice homemade loaf during the week." />
+          <FormattedMessage id="step3.schedule" defaultMessage="A very common pattern I use is to mix the dough in the evening and let it bulk ferment in the refrigerator overnight. I wake up, follow my normal morning routine, and go to work. When I get home from work I shape the dough and let it rise while I make dinner. Then I bake the bread after dinner to enjoy a nice homemade loaf during the week." />
         </p>
         <p>
-          <FormattedMessage id="step3.scheduleWhy" defaultMessage="This means I don't have to babysit a sourdough starter or spend all day making bread. I can make bread that is more flavorful than store bought bread and doesn't require a lot of time." />
+          <FormattedMessage id="step3.scheduleWhy" defaultMessage="This means I don't have to babysit a sourdough starter or spend all day making bread. I can make bread that is more flavorful than store-bought bread and doesn't require a lot of time." />
         </p>
       </div>
     </div>

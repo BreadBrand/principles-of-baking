@@ -11,7 +11,7 @@ const GetStarted = () => {
       <p>
         <FormattedMessage
           id="getStarted.intro"
-          defaultMessage="Get started with baking bread can be <wave>easy</wave>. If you don't have any specialized equipment yet you can start with a simple recipe that doesn't require any special tools. And as you learn, you can decide if you want to invest in more tools."
+          defaultMessage="Getting started with baking bread can be <wave>easy</wave>. If you don't have any specialized equipment yet, you can start with a simple recipe that doesn't require any special tools. And as you learn, you can decide if you want to invest in more tools."
           values={{ wave: waveTag }}
         />
       </p>
@@ -24,7 +24,7 @@ const GetStarted = () => {
       <p>
         <FormattedMessage
           id="getStarted.units"
-          defaultMessage="This first recipe you'll learn I'll give you the ingredients in <wave>cups</wave> and <wave>tablespoons</wave> as well as grams. But as you get more comfortable with baking, you'll want to switch to using grams for more consistent results."
+          defaultMessage="For this first recipe, I'll give you the ingredients in <wave>cups</wave> and <wave>tablespoons</wave> as well as grams. But as you get more comfortable with baking, you'll want to switch to using grams for more consistent results."
           values={{ wave: waveTag }}
         />
       </p>
@@ -41,7 +41,7 @@ const GetStarted = () => {
         </ul>
       </div>
       <p>
-        <FormattedMessage id="getStarted.vessel" defaultMessage="You'll also need a baking vessel. You can use a dutch oven, a baking stone, or a baking sheet. If you don't have any of these, you can use a cast iron skillet with a lid or a large pot with a lid." />
+        <FormattedMessage id="getStarted.vessel" defaultMessage="You'll also need a baking vessel. You can use a Dutch oven, a baking stone, or a baking sheet. If you don't have any of these, you can use a cast iron skillet with a lid or a large pot with a lid." />
       </p>
       <div className="recipeBox">
         <span className="sectionLabel"><FormattedMessage id="getStarted.instructions" defaultMessage="Instructions" /></span>
@@ -51,7 +51,7 @@ const GetStarted = () => {
           <li><FormattedMessage id="getStarted.step3" defaultMessage="Cover the bowl with a towel and let it rest for 12-18 min." /></li>
           <li><FormattedMessage id="getStarted.step4" defaultMessage="After the dough has rested, fold the dough over itself a few times." /></li>
           <li><FormattedMessage id="getStarted.step5" defaultMessage="Cover the bowl again and let it rise until the dough has doubled. This may take 1 to 2 hours." /></li>
-          <li><FormattedMessage id="getStarted.step6" defaultMessage="Preheat your oven to 450 degrees Ferinheit or 232 Celcius." /></li>
+          <li><FormattedMessage id="getStarted.step6" defaultMessage="Preheat your oven to 450 degrees Fahrenheit or 232 degrees Celsius." /></li>
           <li><FormattedMessage id="getStarted.step7" defaultMessage="Place your baking vessel in the oven to heat up." /></li>
           <li><FormattedMessage id="getStarted.step8" defaultMessage="Once the oven is preheated and the dough has risen, carefully remove the baking vessel from the oven." /></li>
           <li><FormattedMessage id="getStarted.step9" defaultMessage="Place the dough in the baking vessel and spray with water if you have a spray bottle and cover with the lid." /></li>
@@ -61,7 +61,7 @@ const GetStarted = () => {
         </ol>
       </div>
       <p>
-        <FormattedMessage id="getStarted.next" defaultMessage="Once you've mastered this recipe, you can start experimenting with different flours, adding seeds, nuts, other ingredients, and trying different baking techniques. If you are interested in learning more click next." />
+        <FormattedMessage id="getStarted.next" defaultMessage="Once you've mastered this recipe, you can start experimenting with different flours, adding seeds, nuts, other ingredients, and trying different baking techniques. If you are interested in learning more, click next." />
       </p>
       <LearningFooter step={0} />
     </div>
