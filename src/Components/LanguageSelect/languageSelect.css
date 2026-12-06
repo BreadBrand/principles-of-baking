@@ -14,9 +14,7 @@
   padding: 12px 20px;
   line-height: normal;
   border-radius: 12px;
-  /* #7A5A3E (same as the primary button) gives 4.8:1 against the text color;
-     --surface-color was 4.09:1, below the 4.5:1 WCAG AA minimum. */
-  background-color: #7A5A3E;
+  background-color: var(--button-color);
   color: var(--text-color);
   transform: translateY(-4px);
   transition: transform 500ms;
