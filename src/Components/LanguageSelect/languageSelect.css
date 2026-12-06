@@ -14,7 +14,7 @@
   padding: 12px 20px;
   line-height: normal;
   border-radius: 12px;
-  background-color: var(--surface-color);
+  background-color: var(--button-color);
   color: var(--text-color);
   transform: translateY(-4px);
   transition: transform 500ms;

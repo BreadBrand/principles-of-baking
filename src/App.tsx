@@ -8,6 +8,7 @@ import Landing from './Components/Landing/landing';
 import GetStarted from './Components/GetStarted/getStarted';
 import LearningStep from './Components/LearningStep/learningStep';
 import AboutMe from './Components/AboutMe/aboutMe';
+import NotFound from './Components/NotFound/notFound';
 import { BrowserRouter as Router, Route, Routes } from 'react-router';
 import { LoginModal } from './Components/Login/Login';
 import { Toast } from './Components/Toast/Toast';
@@ -83,9 +84,12 @@ function App() {
       <InstallPromptProvider>
       <DrawerProvider>
       <Router>
+        <a className="skipLink" href="#main-content">
+          {intl.formatMessage({ id: "app.skipToContent", defaultMessage: "Skip to main content" })}
+        </a>
         <Header openLogin={() => setIsLoginOpen(true)} />
         <SideDrawer openLogin={() => setIsLoginOpen(true)} />
-          <main>
+          <main id="main-content" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/tab" element={<Tab />} />
@@ -93,6 +97,7 @@ function App() {
             <Route path="/learn" element={<GetStarted />} />
             <Route path="/learning/step/:step" element={<LearningStep />} />
             <Route path="/about-me" element={<AboutMe />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
           </main>
         </Router>

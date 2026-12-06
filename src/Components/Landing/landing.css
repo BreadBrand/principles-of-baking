@@ -4,6 +4,10 @@
   color: var(--text-color);
 }
 
+.hero {
+  position: relative;
+}
+
 .heroImage {
   display: block;
   width: 100%;
@@ -15,22 +19,28 @@
 
 .heroText {
   position: absolute;
-  top: 25%;
+  top: 40%;
   left: 12%;
 }
 
 .heroText h1 {
-  font-size: 2.25rem;
-  font-weight: bold;
-  width: 320px;
-  line-height: 2.2rem;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  width: min(100%, 8.5em);
+  line-height: 1.05;
+  margin: 0 0 1.5rem;
 }
 
 .heroText h2 {
-  font-size: 1.5rem;
-  font-weight: bold;
-  width: 300px;
-  line-height: 1.8rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 500;
+  width: min(100%, 22em);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.heroCta {
+  margin-top: 1.75rem;
 }
 
 .glass {
@@ -41,14 +51,13 @@
 
 .noticeContainer {
   position: absolute;
-  top: 600px;
+  bottom: calc(10px + 2.5rem);
   right: 90px;
-  height: 420px;
   width: 320px;
   display: flex;
-  justify-content: space-around;
+  gap: 1.5rem;
   flex-direction: column;
-  padding: 1rem;
+  padding: 1.5rem 1rem;
   border-radius: 10px;
   background: linear-gradient(135deg, rgba(10, 10, 10, 0.36), rgba(10, 10, 10, 0.25));
 }
@@ -70,7 +79,7 @@
   text-align: center;
 }
 
-.underViewContainer h1 {
+.underViewContainer h2 {
   font-size: 2rem;
   font-weight: 700;
   max-width: 640px;
@@ -109,20 +118,20 @@
   }
 
   .heroText h1 {
-    font-size: 1.75rem;
+    font-size: 2.25rem;
     width: auto;
-    line-height: 2rem;
+    margin-bottom: 1rem;
   }
 
   .heroText h2 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     width: auto;
-    line-height: 1.6rem;
+    line-height: 1.4;
   }
 
   .noticeContainer {
     position: relative;
-    top: -60px;
+    bottom: auto;
     right: auto;
     width: auto;
     height: auto;
@@ -140,7 +149,7 @@
     padding: 2.5rem 1rem;
   }
 
-  .underViewContainer h1 {
+  .underViewContainer h2 {
     font-size: 1.6rem;
   }
 

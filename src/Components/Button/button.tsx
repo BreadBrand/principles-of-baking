@@ -1,36 +1,53 @@
 import { CSSProperties } from 'react';
+import { Link } from 'react-router';
 import './button.css';
 
-type ButtonProps = {
+type BaseProps = {
   children: React.ReactNode;
-  onClick?: () => void;
   type?: "primary" | "secondary";
-  disabled?: boolean;
   style?: CSSProperties;
   className?: string;
 }
 
-const Button = ({ 
-  children, 
-  onClick, 
-  type = "primary", 
+type ButtonProps = BaseProps & (
+  | { to?: undefined; onClick?: () => void; disabled?: boolean }
+  | { to: string; onClick?: never; disabled?: never }
+)
+
+const Button = ({
+  children,
+  onClick,
+  type = "primary",
   disabled = false,
   style,
-  className
+  className,
+  to
 }: ButtonProps) => {
 
   const buttonStyle = type === "primary" ? "primary" : "secondary";
+  const classes = `${type === "primary" ? "secondary" : "primary"} bottom ${className}`;
+  const face = (
+    <span className={`${buttonStyle} top`}>
+      {children}
+    </span>
+  );
+
+  if (to !== undefined) {
+    return (
+      <Link className={classes} to={to} style={style}>
+        {face}
+      </Link>
+    );
+  }
 
   return (
     <button
-      className={`${type === "primary" ? "secondary" : "primary"} bottom ${className}`}
+      className={classes}
       onClick={onClick}
       disabled={disabled}
       style={style}
     >
-      <span className={`${buttonStyle} top`}>
-        {children}
-      </span>
+      {face}
     </button>
   )
 }

@@ -8,6 +8,7 @@ const Landing = () => {
 
   return (
     <div className="landingContainer">
+      <div className="hero">
       <img
         className="heroImage"
         src="/images/hero-1280.webp"
@@ -22,6 +23,9 @@ const Landing = () => {
       <div className="heroText">
         <h1><FormattedMessage id="landing.heroTitle" defaultMessage="Learn to make your own bread" /></h1>
         <h2><FormattedMessage id="landing.heroSubtitle" defaultMessage="Making your own bread isn't as complicated as you might think." /></h2>
+        <Button to="/tab" className="heroCta">
+          <FormattedMessage id="landing.cta" defaultMessage="Try the recipe scaler" />
+        </Button>
       </div>
       <div className="glass noticeContainer">
         <div className='noticeText'>
@@ -31,11 +35,12 @@ const Landing = () => {
           <FormattedMessage id="landing.noticeHydration" defaultMessage="Discover how to make high hydration dough" />
         </div>
         <div className='noticeText'>
-          <FormattedMessage id="landing.noticeElevation" defaultMessage="Find out how elevation can effect bake times and temperature requirements" />
+          <FormattedMessage id="landing.noticeElevation" defaultMessage="Find out how elevation can affect bake times and temperature requirements" />
         </div>
       </div>
+      </div>
       <div className="underViewContainer">
-        <h1><FormattedMessage id="landing.welcomeTitle" defaultMessage="Welcome to the Bread Machine" /></h1>
+        <h2><FormattedMessage id="landing.welcomeTitle" defaultMessage="Welcome to the Bread Machine" /></h2>
         <p><FormattedMessage id="landing.welcomeText" defaultMessage="An app to help you scale your bread recipes and help you experiment!" /></p>
         {canInstall && (
           <Button className="landingInstallButton" onClick={promptInstall}>

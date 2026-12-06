@@ -1,5 +1,5 @@
 .primary {
-  background-color: #7A5A3E;
+  background-color: var(--button-color);
   color: var(--text-color);
 }
 
