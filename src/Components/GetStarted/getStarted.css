@@ -1,128 +1,148 @@
-.learnContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 150px;
-  min-height: 100vh;
-  width: 100%;
-  box-sizing: border-box;
+.firstBakeTitle {
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 1rem;
 }
 
-.learnContainer p {
-  max-width: 600px;
-  width: 90%;
-  font-size: inherit;
-  line-height: 1.6;
+.firstBake p {
+  line-height: 1.65;
+  max-width: 62ch;
+  margin-bottom: 1rem;
 }
 
-.recipeBox {
-  width: 90%;
-  max-width: 600px;
+.firstBake .firstBakeLead {
+  font-size: 1.1em;
+  line-height: 1.55;
+  max-width: 58ch;
+}
+
+.firstBake h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(var(--accent-color-rgb), 0.2);
+}
+
+.needCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.needCard {
   background: rgba(var(--accent-secondary-color-rgb), 0.06);
-  border: 1px solid rgba(var(--accent-secondary-color-rgb), 0.2);
+  border: 1px solid rgba(var(--accent-secondary-color-rgb), 0.22);
   border-radius: 12px;
-  padding: 20px 24px;
-  box-sizing: border-box;
-  margin: 0.5rem 0 1.5rem;
+  padding: 16px;
 }
 
-.sectionLabel {
-  display: block;
+.needCard h3 {
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  margin-bottom: 6px;
+}
+
+.firstBake .needCard p {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+.firstBakeBox {
+  max-width: 560px;
+  background: rgba(var(--accent-secondary-color-rgb), 0.06);
+  border: 1px solid rgba(var(--accent-secondary-color-rgb), 0.22);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.firstBakeIngredients {
+  list-style: none;
+  font-size: 1rem;
+}
+
+.firstBakeIngredients li {
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(var(--text-color-rgb), 0.07);
+}
+
+.firstBakeIngredients li:last-child {
+  border-bottom: none;
+}
+
+.timeline {
+  position: relative;
+  counter-reset: lessonStep;
+  max-width: 620px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: rgba(var(--accent-color-rgb), 0.25);
+}
+
+.timelinePhaseLabel {
+  padding-left: 44px;
+  margin: 14px 0 8px;
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent-color);
-  opacity: 0.85;
-  margin-bottom: 10px;
+  font-weight: 600;
 }
 
-.ingredientList {
-  font-size: 1rem;
+.timelineSteps {
   list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.ingredientList li {
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(var(--text-color-rgb), 0.07);
-}
-
-.ingredientList li:last-child {
-  border-bottom: none;
-}
-
-.instructionList {
   font-size: 1rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  counter-reset: steps;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
-.instructionList li {
-  counter-increment: steps;
-  display: flex;
-  gap: 10px;
-  line-height: 1.5;
+.timelineSteps li {
+  position: relative;
+  padding: 0 0 14px 44px;
+  line-height: 1.55;
+  counter-increment: lessonStep;
 }
 
-.instructionList li::before {
-  content: counter(steps);
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
+.timelineSteps li::before {
+  content: counter(lessonStep);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: rgba(var(--accent-secondary-color-rgb), 0.2);
-  border: 1px solid rgba(var(--accent-secondary-color-rgb), 0.35);
+  background: var(--button-color);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.timeChip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 9px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  background: rgba(var(--accent-color-rgb), 0.16);
   color: var(--accent-color);
-  font-size: 0.7rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 2px;
+  white-space: nowrap;
 }
 
-/* --- mobile styles --- */
-@media (max-width: 768px) {
-  .learnContainer {
-    padding-top: 120px;
-  }
-
-  .learnContainer p {
-    max-width: 500px;
-    width: 90%;
-    font-size: 1.05rem;
-  }
-
-  .recipeBox {
-    max-width: 500px;
-    width: 90%;
-  }
+.firstBakeNext {
+  margin-top: 1.5rem;
 }
 
-@media (max-width: 480px) {
-  .learnContainer {
-    padding-top: 100px;
-    padding-bottom: 2rem;
-    overflow-x: hidden;
-  }
-
-  .learnContainer p {
-    max-width: 360px;
-    width: 90%;
-    font-size: 1rem;
-    line-height: 1.5;
-    text-align: left;
-    word-break: break-word;
-  }
-
-  .recipeBox {
-    max-width: 360px;
-    width: 90%;
-    padding: 16px 18px;
+@media (max-width: 820px) {
+  .needCards {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

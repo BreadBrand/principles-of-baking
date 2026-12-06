@@ -1,15 +1,13 @@
 .stepContainer {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding-top: 150px;
   width: 100%;
   box-sizing: border-box;
 }
 
 .stepContent {
   max-width: 665px;
-  width: 90%;
+  width: 100%;
   color: var(--text-color);
   line-height: 1.6;
 }
@@ -61,6 +59,10 @@
   margin-bottom: 10px;
 }
 
+.stepContent .sectionLabel {
+  opacity: 1;
+}
+
 .formula {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.95rem;
@@ -93,7 +95,7 @@
 
 .percentageList .calc {
   color: var(--text-color);
-  opacity: 0.55;
+  opacity: 0.8;
   font-size: 0.85rem;
 }
 
@@ -154,25 +156,13 @@
 
 /* breakpoints */
 @media (max-width: 768px) {
-  .stepContainer {
-    padding-top: 120px;
-  }
   .stepContent {
-    max-width: 600px;
-    width: 90%;
     font-size: 1.05rem;
   }
 }
 
 @media (max-width: 480px) {
-  .stepContainer {
-    padding-top: 100px;
-    padding-bottom: 2rem;
-  }
-
   .stepContent {
-    max-width: 360px;
-    width: 90%;
     font-size: 1rem;
     line-height: 1.5;
     text-align: left;
