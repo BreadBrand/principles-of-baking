@@ -9,8 +9,6 @@ type BaseProps = {
   className?: string;
 }
 
-// Either a real button (onClick/disabled) or a router link (to), never both:
-// a link can't be disabled and navigation shouldn't be wired through onClick.
 type ButtonProps = BaseProps & (
   | { to?: undefined; onClick?: () => void; disabled?: boolean }
   | { to: string; onClick?: never; disabled?: never }
