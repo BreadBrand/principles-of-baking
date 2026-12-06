@@ -42,6 +42,7 @@ Status: **shipped** works end to end, **partial** works but has a known gap, **s
 | Landing page | shipped | `Landing`, `public/images/hero-*.webp` | Hero is a preloaded WebP `srcset`, with a primary CTA to `/tab`. Link previews use `public/images/og-image.jpg`. |
 | Learning flow | shipped | `GetStarted`, `LearningStep`, `LearningStep/Step1`..`Step4`, `LearningFooter` | Routes `/learn` and `/learning/step/:step`. |
 | About page | shipped | `AboutMe` | |
+| Not-found page | shipped | `NotFound`, catch-all `*` route in `App.tsx` | Client-side only: the server still answers unknown URLs with HTTP 200 until Caddy is changed. Adds `noindex` while shown. |
 | Translations | shipped | `src/i18n/`, `src/i18n/locales/*.json` | en, es, fr, de, it, pt-BR, ja, zh-Hans. English loads eagerly, the rest lazily. New strings need an `id` and `defaultMessage`. |
 | Responsive header and side menu | shipped | `Header`, `SideDrawer`, `Context/DrawerProvider.tsx`, `Constants/breakpoints.ts` | Header collapses at 1100px, mobile layout at 480px; the pixel values are duplicated in `header.css`. |
 | Install as app (PWA) | shipped | `vite.config.ts` (`VitePWA`), `Hooks/useInstallPrompt.ts`, `Hooks/useIosInstallPrompt.ts`, `IosInstallPrompt` | |

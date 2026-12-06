@@ -8,6 +8,7 @@ import Landing from './Components/Landing/landing';
 import GetStarted from './Components/GetStarted/getStarted';
 import LearningStep from './Components/LearningStep/learningStep';
 import AboutMe from './Components/AboutMe/aboutMe';
+import NotFound from './Components/NotFound/notFound';
 import { BrowserRouter as Router, Route, Routes } from 'react-router';
 import { LoginModal } from './Components/Login/Login';
 import { Toast } from './Components/Toast/Toast';
@@ -96,6 +97,7 @@ function App() {
             <Route path="/learn" element={<GetStarted />} />
             <Route path="/learning/step/:step" element={<LearningStep />} />
             <Route path="/about-me" element={<AboutMe />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
           </main>
         </Router>
