@@ -1,5 +1,4 @@
 import './landing.css';
-import { Link } from 'react-router';
 import { FormattedMessage } from 'react-intl';
 import Button from '../Button/button';
 import { useInstallPromptContext } from '../../Context/InstallPromptContext';
@@ -24,9 +23,9 @@ const Landing = () => {
       <div className="heroText">
         <h1><FormattedMessage id="landing.heroTitle" defaultMessage="Learn to make your own bread" /></h1>
         <h2><FormattedMessage id="landing.heroSubtitle" defaultMessage="Making your own bread isn't as complicated as you might think." /></h2>
-        <Link to="/tab" className="heroCta">
+        <Button to="/tab" className="heroCta">
           <FormattedMessage id="landing.cta" defaultMessage="Try the recipe scaler" />
-        </Link>
+        </Button>
       </div>
       <div className="glass noticeContainer">
         <div className='noticeText'>
