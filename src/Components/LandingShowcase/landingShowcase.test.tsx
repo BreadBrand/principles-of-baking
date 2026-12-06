@@ -20,7 +20,7 @@ describe("LandingShowcase", () => {
 
     expect(screen.getByRole("heading", { level: 2, name: "Scale it. Convert it. Bake it." })).toBeInTheDocument();
     expect(rows()).toEqual([
-      ["Bread flour", "500", "100%"],
+      ["Bread flour", "500", ""],
       ["Water", "350", "70%"],
       ["Salt", "10", "2%"],
       ["Instant dry yeast", "7", "1.4%"],
@@ -34,7 +34,7 @@ describe("LandingShowcase", () => {
 
     fireEvent.click(screen.getByRole("radio", { name: "3" }));
 
-    expect(rows()[0]).toEqual(["Bread flour", "1,500", "100%"]);
+    expect(rows()[0]).toEqual(["Bread flour", "1,500", ""]);
     expect(rows()[3]).toEqual(["Instant dry yeast", "21", "1.4%"]);
     expect(screen.getByRole("status")).toHaveTextContent("Total flour 1,500 g");
   });

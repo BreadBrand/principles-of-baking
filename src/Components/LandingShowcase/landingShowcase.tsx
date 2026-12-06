@@ -86,7 +86,7 @@ const LandingShowcase = ({ onInstall }: LandingShowcaseProps) => {
                 <tr key={`${row.name}-${row.grams}`}>
                   <th scope="row">{localizeIngredientName(row.name, intl)}</th>
                   <td>{intl.formatNumber(row.grams)}</td>
-                  <td>{formatPercent(row.percent)}</td>
+                  <td>{row.percent === 100 ? null : formatPercent(row.percent)}</td>
                 </tr>
               ))}
             </tbody>
