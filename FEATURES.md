@@ -39,7 +39,7 @@ Status: **shipped** works end to end, **partial** works but has a known gap, **s
 
 | Feature | Status | Entry points | Notes |
 |---|---|---|---|
-| Landing page | shipped | `Landing`, `public/images/hero-*.webp` | Hero is a preloaded WebP `srcset`. |
+| Landing page | shipped | `Landing`, `public/images/hero-*.webp` | Hero is a preloaded WebP `srcset`, with a primary CTA to `/tab`. Link previews use `public/images/og-image.jpg`. |
 | Learning flow | shipped | `GetStarted`, `LearningStep`, `LearningStep/Step1`..`Step4`, `LearningFooter` | Routes `/learn` and `/learning/step/:step`. |
 | About page | shipped | `AboutMe` | |
 | Translations | shipped | `src/i18n/`, `src/i18n/locales/*.json` | en, es, fr, de, it, pt-BR, ja, zh-Hans. English loads eagerly, the rest lazily. New strings need an `id` and `defaultMessage`. |
