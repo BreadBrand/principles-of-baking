@@ -8,6 +8,7 @@ const Landing = () => {
 
   return (
     <div className="landingContainer">
+      <div className="hero">
       <img
         className="heroImage"
         src="/images/hero-1280.webp"
@@ -33,6 +34,7 @@ const Landing = () => {
         <div className='noticeText'>
           <FormattedMessage id="landing.noticeElevation" defaultMessage="Find out how elevation can effect bake times and temperature requirements" />
         </div>
+      </div>
       </div>
       <div className="underViewContainer">
         <h1><FormattedMessage id="landing.welcomeTitle" defaultMessage="Welcome to the Bread Machine" /></h1>

@@ -4,6 +4,10 @@
   color: var(--text-color);
 }
 
+.hero {
+  position: relative;
+}
+
 .heroImage {
   display: block;
   width: 100%;
@@ -15,7 +19,7 @@
 
 .heroText {
   position: absolute;
-  top: 30%;
+  top: 40%;
   left: 12%;
 }
 
@@ -43,14 +47,13 @@
 
 .noticeContainer {
   position: absolute;
-  top: 600px;
+  bottom: calc(10px + 2.5rem);
   right: 90px;
-  height: 420px;
   width: 320px;
   display: flex;
-  justify-content: space-around;
+  gap: 1.5rem;
   flex-direction: column;
-  padding: 1rem;
+  padding: 1.5rem 1rem;
   border-radius: 10px;
   background: linear-gradient(135deg, rgba(10, 10, 10, 0.36), rgba(10, 10, 10, 0.25));
 }
@@ -124,7 +127,7 @@
 
   .noticeContainer {
     position: relative;
-    top: -60px;
+    bottom: auto;
     right: auto;
     width: auto;
     height: auto;
