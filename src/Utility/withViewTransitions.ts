@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { flushSync } from "react-dom";
 import type { unstable_HistoryRouter as HistoryRouter } from "react-router";
-import { shouldAnimateRoute } from "./routeSection";
+import { shouldAnimateRoute, shouldResetScroll } from "./routeSection";
 
 export type RouterHistory = ComponentProps<typeof HistoryRouter>["history"];
 type HistoryListener = Parameters<RouterHistory["listen"]>[0];
@@ -19,14 +19,19 @@ export function withViewTransitions(history: RouterHistory): RouterHistory {
         history.listen((update) => {
           const from = currentPath;
           currentPath = update.location.pathname;
+          const scrollToTop = () => {
+            if (shouldResetScroll(from, currentPath, update.action)) window.scrollTo(0, 0);
+          };
 
           if (!canAnimate() || !shouldAnimateRoute(from, currentPath)) {
             listener(update);
+            scrollToTop();
             return;
           }
 
           document.startViewTransition(() => {
             flushSync(() => listener(update));
+            scrollToTop();
           });
         }),
     },

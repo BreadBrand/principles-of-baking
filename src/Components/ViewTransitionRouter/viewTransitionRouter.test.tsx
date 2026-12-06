@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, act } from "@testing-library/react";
+import { render, screen, act, waitFor } from "@testing-library/react";
 import { Route, Routes, useNavigate } from "react-router";
 import ViewTransitionRouter from "./viewTransitionRouter";
 
@@ -41,8 +41,12 @@ describe("ViewTransitionRouter", () => {
     return {};
   });
 
+  const scrollTo = vi.fn();
+
   beforeEach(() => {
     startViewTransition.mockClear();
+    scrollTo.mockClear();
+    window.scrollTo = scrollTo as unknown as typeof window.scrollTo;
     mockReducedMotion(false);
     document.startViewTransition = startViewTransition as unknown as typeof document.startViewTransition;
   });
@@ -98,5 +102,41 @@ describe("ViewTransitionRouter", () => {
 
     expect(startViewTransition).toHaveBeenCalledTimes(1);
     expect(screen.getByText("learn page")).toBeInTheDocument();
+  });
+
+  it("jumps to the top of the new page after a transition", () => {
+    const go = renderApp("/");
+
+    go("/learn");
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it("jumps to the top when there is no transition to run", () => {
+    mockReducedMotion(true);
+    const go = renderApp("/");
+
+    go("/learn");
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it("keeps the scroll position when selecting a recipe on the tools page", () => {
+    const go = renderApp("/tab");
+
+    go("/tab/recipes/abc");
+
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("leaves the scroll position to the browser when going back", async () => {
+    const go = renderApp("/");
+    go("/learn");
+    scrollTo.mockClear();
+
+    act(() => window.history.back());
+
+    await waitFor(() => expect(screen.getByText("home page")).toBeInTheDocument());
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 });

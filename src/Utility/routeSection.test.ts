@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { routeSection, shouldAnimateRoute } from "./routeSection";
+import { routeSection, shouldAnimateRoute, shouldResetScroll } from "./routeSection";
 
 describe("routeSection", () => {
   it("maps each page to its section", () => {
@@ -39,5 +39,21 @@ describe("shouldAnimateRoute", () => {
 
   it("does not animate when the path is unchanged", () => {
     expect(shouldAnimateRoute("/learn", "/learn")).toBe(false);
+  });
+});
+
+describe("shouldResetScroll", () => {
+  it("scrolls to the top when moving forward to another page or lesson", () => {
+    expect(shouldResetScroll("/", "/learn", "PUSH")).toBe(true);
+    expect(shouldResetScroll("/learning/step/1", "/learning/step/2", "PUSH")).toBe(true);
+  });
+
+  it("leaves the scroll position alone when going back or forward in the browser", () => {
+    expect(shouldResetScroll("/learning/step/2", "/learning/step/1", "POP")).toBe(false);
+  });
+
+  it("leaves the scroll position alone on the tools page and when the path is unchanged", () => {
+    expect(shouldResetScroll("/tab", "/tab/recipes/abc", "PUSH")).toBe(false);
+    expect(shouldResetScroll("/learn", "/learn", "REPLACE")).toBe(false);
   });
 });
