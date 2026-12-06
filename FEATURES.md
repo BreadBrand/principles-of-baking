@@ -39,7 +39,7 @@ Status: **shipped** works end to end, **partial** works but has a known gap, **s
 
 | Feature | Status | Entry points | Notes |
 |---|---|---|---|
-| Landing page | shipped | `Landing`, `public/images/hero-*.webp` | Hero is a preloaded WebP `srcset`, with a primary CTA to `/tab`. Link previews use `public/images/og-image.jpg`. |
+| Landing page | shipped | `Landing`, `LandingShowcase`, `Utility/showcaseDough.ts`, `public/images/hero-*.webp` | Hero is a preloaded WebP `srcset`, with a primary CTA to `/tab`. Below it, a live mini scaler (loaves 1 to 4, dry yeast or sourdough) built on `scaleRecipe` and `useConvertYeast`, plus the Install App button when installing is possible. Link previews use `public/images/og-image.jpg`. |
 | Learning flow | shipped | `LessonLayout`, `GetStarted`, `LearningStep`, `LearningStep/Step1`..`Step4`, `LearningFooter`, `Utility/firstBakeRecipe.ts` | Routes `/learn` and `/learning/step/:step`. Every lesson sits in `LessonLayout` (a lesson rail on wide screens, the lesson name as the page heading on lessons 1 to 4). The first-bake page lists its ingredients through `formatIngredientDisplay`, with the shared `UnitToggle`. |
 | About page | shipped | `AboutMe` | |
 | Not-found page | shipped | `NotFound`, catch-all `*` route in `App.tsx` | Client-side only: the server still answers unknown URLs with HTTP 200 until Caddy is changed. Adds `noindex` while shown. |

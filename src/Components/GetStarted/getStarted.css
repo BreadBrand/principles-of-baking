@@ -59,6 +59,14 @@
   padding: 16px 20px;
 }
 
+.firstBakeBox .toggleLabel {
+  color: rgba(var(--text-color-rgb), 0.8);
+}
+
+.firstBakeBox .toggleLabel.toggleActive {
+  color: var(--text-color);
+}
+
 .firstBakeIngredients {
   list-style: none;
   font-size: 1rem;
