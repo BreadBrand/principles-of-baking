@@ -32,7 +32,7 @@ const Landing = () => {
           <FormattedMessage id="landing.noticeHydration" defaultMessage="Discover how to make high hydration dough" />
         </div>
         <div className='noticeText'>
-          <FormattedMessage id="landing.noticeElevation" defaultMessage="Find out how elevation can effect bake times and temperature requirements" />
+          <FormattedMessage id="landing.noticeElevation" defaultMessage="Find out how elevation can affect bake times and temperature requirements" />
         </div>
       </div>
       </div>
