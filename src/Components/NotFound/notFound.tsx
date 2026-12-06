@@ -5,8 +5,6 @@ import Button from '../Button/button';
 import './notFound.css';
 
 const NotFound = () => {
-  // The server still answers unknown URLs with the SPA shell, so tell search
-  // engines not to index this screen as if it were a real page.
   useEffect(() => {
     const meta = document.createElement('meta');
     meta.name = 'robots';
