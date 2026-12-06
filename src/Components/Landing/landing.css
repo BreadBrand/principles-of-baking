@@ -39,6 +39,40 @@
   margin: 0;
 }
 
+.heroCta {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 12px;
+  background-color: var(--accent-color);
+  color: #2a1f14;
+  font-size: 1.1rem;
+  font-weight: 700;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 250ms, background-color 250ms;
+}
+
+.heroCta:hover {
+  color: #2a1f14;
+  background-color: #f5d08c;
+  transform: translateY(-2px);
+}
+
+.heroCta:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroCta {
+    transition: none;
+  }
+
+  .heroCta:hover {
+    transform: none;
+  }
+}
+
 .glass {
   background: linear-gradient(135deg, rgba(var(--accent-secondary-color-rgb), 0.1), rgba(var(--accent-secondary-color-rgb), 0));
   -webkit-backdrop-filter: blur(10px);
