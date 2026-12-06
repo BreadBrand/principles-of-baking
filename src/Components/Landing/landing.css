@@ -15,22 +15,24 @@
 
 .heroText {
   position: absolute;
-  top: 25%;
+  top: 30%;
   left: 12%;
 }
 
 .heroText h1 {
-  font-size: 2.25rem;
-  font-weight: bold;
-  width: 320px;
-  line-height: 2.2rem;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  width: min(100%, 8.5em);
+  line-height: 1.05;
+  margin: 0 0 1.5rem;
 }
 
 .heroText h2 {
-  font-size: 1.5rem;
-  font-weight: bold;
-  width: 300px;
-  line-height: 1.8rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 500;
+  width: min(100%, 22em);
+  line-height: 1.4;
+  margin: 0;
 }
 
 .glass {
@@ -109,15 +111,15 @@
   }
 
   .heroText h1 {
-    font-size: 1.75rem;
+    font-size: 2.25rem;
     width: auto;
-    line-height: 2rem;
+    margin-bottom: 1rem;
   }
 
   .heroText h2 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     width: auto;
-    line-height: 1.6rem;
+    line-height: 1.4;
   }
 
   .noticeContainer {
