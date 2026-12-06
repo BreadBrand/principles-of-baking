@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Frontend for **bread-machine.dev**, a site that helps beginners convert dry-yeast bread recipes to sourdough (and back), scale recipes by baker's percentage, and manage bake-day scheduling. React 18 + TypeScript SPA built with Vite.
+Frontend for **bread-machine.dev**, a site that helps beginners convert dry-yeast bread recipes to sourdough (and back), scale recipes by baker's percentage, and manage bake-day scheduling. React 19 + TypeScript SPA built with Vite.
 
 This repo is **frontend only**. The API lives in a separate sibling repo at `/home/bash/Dev/breadmachine` (Go, `net/http`, Firestore). Never assume backend code exists here — check the other repo for handler/contract questions.
 
@@ -25,6 +25,10 @@ Tests are colocated with source (`Foo.test.ts` next to `Foo.ts`). Vitest is conf
 
 `tsconfig.json` has `noUnusedLocals`/`noUnusedParameters` on — leftover unused vars/imports fail `typecheck`, not just lint.
 
+## Feature map
+
+`FEATURES.md` maps each user-facing feature to its entry files and status (shipped, partial, stub, blocked). Consult it before searching the codebase for where a feature lives or whether it exists. Update it in the same change whenever a feature is added, removed, moved, or changes status.
+
 ## Architecture
 
 ### Data flow
@@ -38,12 +42,12 @@ Everything goes through a REST API proxied at `/api/*`. `firebase.ts` only calls
 | Method | Path | Auth | Notes |
 |---|---|---|---|
 | GET | `/api/recipes` | none | list all, returns `Recipe[]` |
-| POST | `/api/recipes` | Bearer token | body: `RecipeRequest`-shaped JSON → returns created `Recipe` |
-| POST | `/api/recipes/parse` | Bearer token | body: `{text: string}` → returns `RecipeDTO` |
-| GET | `/api/recipes/{id}` | none | **known gap — broken on the backend.** Not currently called by the frontend (recipe detail views read from the already-fetched `RecipeContext` list instead of fetching by id). |
-| DELETE | `/api/recipes/{id}` | none | **known gap — broken on the backend.** No delete UI exists yet. |
+| POST | `/api/recipes` | Bearer token (owner UIDs only) | body: `RecipeRequest`-shaped JSON → returns created `Recipe` |
+| POST | `/api/recipes/parse` | Bearer token (owner UIDs only) | body: `{text: string}` → returns `RecipeDTO` |
+| GET | `/api/recipes/{id}` | none | Works. Not called by the frontend: recipe detail views and shared links (`/tab/recipes/:id`) read from the already-fetched `RecipeContext` list instead of fetching by id. |
+| DELETE | `/api/recipes/{id}` | Bearer token | Works; the backend checks ownership. No delete UI exists yet. |
 
-Building single-recipe fetch, delete, or share-by-link needs the backend fixed first — don't build the frontend half assuming these already work.
+There is no update endpoint (no PUT/PATCH), so editing a recipe needs the backend built first.
 
 ### Auth
 `AuthContext` wraps Firebase's `onAuthStateChanged`; `user` is `undefined` (loading) → `null` (logged out) → `User` (logged in). Endpoints that mutate data require the Firebase ID token; `GET /api/recipes` does not.
@@ -68,14 +72,14 @@ No Redux/Zustand — plain React Context:
 - `DrawerContext` — mobile side-drawer open state *and* the active main-tab id (`activeTab`) and selected recipe id. Tab state lives here (not in `Tab`'s own state) so the mobile drawer can drive tab switching from outside the tab bar.
 
 ### Routing
-`react-router-dom` with routes for `/` (landing), `/tab` (the main app — recipe explorer, scaler, dough-temp calculator, scheduler, add/parse recipe, gated by tab id inside `Tab`), `/learn` + `/learning/step/:step` (onboarding), `/about-me`. Auth-gated tools (scheduler, add recipe) are conditionally rendered based on `useAuth()`, not route-guarded.
+`react-router` with routes for `/` (landing), `/tab` and `/tab/recipes/:id` (the main app; the second is a shareable link to one recipe — recipe explorer, scaler, dough-temp calculator, scheduler, add/parse recipe, gated by tab id inside `Tab`), `/learn` + `/learning/step/:step` (onboarding), `/about-me`. Owner-only tools (scheduler, add recipe) are conditionally rendered based on `useIsOwner()`, not route-guarded.
 
 ## Recurring patterns
 
 - **Hook return shape**: data-fetching/action hooks return a plain object of `{ ...state, loading, error, ...actionFns }` — never a class, never a reducer. `error` is always `string | null`, set in a `catch`, cleared in a `finally`-adjacent `setLoading(false)`. Follow this shape for new hooks rather than introducing `useReducer` or a different error type.
-- **Auth token retrieval**: authenticated calls repeat the same inline snippet — `const idToken = await auth.currentUser?.getIdToken(); if (!idToken) throw new Error(...)` (see `UseCreateRecipe.ts`, `useParseRecipe.ts`). There's no shared helper for this yet; match the inline pattern rather than assuming one exists to import.
+- **Auth token retrieval**: authenticated calls use `getAuthToken(auth.currentUser, 'message')` and `buildApiUrl(path)` from `Utility/apiClient.ts` (see `UseCreateRecipe.ts`, `useParseRecipe.ts`). Use them for new authenticated calls instead of repeating the token snippet.
 - **Styling**: one plain `.css` file per component, imported directly (e.g. `import "./tab.css"`) — no CSS modules, no styled-components, no Tailwind. Class names are global, so avoid overly generic ones.
-- **Test focus**: 6 of 7 test files exercise pure logic in `Utility/` and `Hooks/` (no rendering) — `scaleRecipe`, `parseFraction`, `helperFunctions`, `formatIngredientDisplay`, `useConvertYeast`, `useRecipeFilter`. Only one test renders a component (`aboutMe.test.tsx`). The convention here is to unit-test domain/formatting logic thoroughly; component rendering tests are the exception, not the norm — new domain logic should get this kind of test, new components generally haven't.
+- **Test focus**: most test files exercise pure logic in `Utility/` and `Hooks/` (no rendering) — `scaleRecipe`, `parseFraction`, `formatIngredientDisplay`, `useConvertYeast`, `useRecipeFilter`, `recipeCache` and similar. A handful render components or providers (`aboutMe`, `languageSelect`, `recipePreviewModal`, `DrawerProvider`, `I18nProvider`). The convention here is to unit-test domain/formatting logic thoroughly; component rendering tests are the exception, not the norm — new domain logic should get this kind of test, new components generally haven't.
 - **Context guard inconsistency**: `useDrawer()` throws if called outside its provider; `useAuth()` doesn't (it silently returns `{ user: undefined }`). Don't assume one behavior applies to both — check the specific context's hook before relying on it throwing.
 
 ## Notes
