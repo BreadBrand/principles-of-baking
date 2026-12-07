@@ -3,7 +3,6 @@ import { routeSection, shouldAnimateRoute, shouldResetScroll } from "./routeSect
 
 describe("routeSection", () => {
   it("maps each page to its section", () => {
-    expect(routeSection("/")).toBe("home");
     expect(routeSection("/learn")).toBe("learn");
     expect(routeSection("/learning/step/3")).toBe("learn");
     expect(routeSection("/tab")).toBe("tab");
@@ -11,10 +10,11 @@ describe("routeSection", () => {
     expect(routeSection("/about-me")).toBe("about");
   });
 
-  it("treats unknown paths as other", () => {
-    expect(routeSection("/nope")).toBe("other");
-    expect(routeSection("/learning")).toBe("other");
-    expect(routeSection("/tabs")).toBe("other");
+  it("has no section for the home page or unknown paths", () => {
+    expect(routeSection("/")).toBeNull();
+    expect(routeSection("/nope")).toBeNull();
+    expect(routeSection("/learning")).toBeNull();
+    expect(routeSection("/tabs")).toBeNull();
   });
 });
 

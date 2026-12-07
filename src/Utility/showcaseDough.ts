@@ -4,15 +4,14 @@ import { isFlour, isStarter, isWater } from "./ingredientMatchers";
 import { ingredientRole, type IngredientRole } from "./ingredientRole";
 import { scaleRecipe } from "./scaleRecipe";
 
-export type DoughRow = {
-  id: string;
+type DoughRow = {
   name: string;
   role: IngredientRole | null;
   grams: number;
   percent: number;
 };
 
-export type DoughSummary = {
+type DoughSummary = {
   rows: DoughRow[];
   totalFlour: number;
   hydration: number;
@@ -32,7 +31,6 @@ function describeDough(ingredients: Ingredient[]): DoughSummary {
 
   return {
     rows: ingredients.map((ingredient) => ({
-      id: ingredient.id,
       name: ingredient.ingredientName,
       role: ingredientRole(ingredient.ingredientName),
       grams: ingredient.grams,

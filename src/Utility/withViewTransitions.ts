@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import type { unstable_HistoryRouter as HistoryRouter } from "react-router";
 import { shouldAnimateRoute, shouldResetScroll } from "./routeSection";
 
-export type RouterHistory = ComponentProps<typeof HistoryRouter>["history"];
+type RouterHistory = ComponentProps<typeof HistoryRouter>["history"];
 type HistoryListener = Parameters<RouterHistory["listen"]>[0];
 
 const canAnimate = (): boolean =>

@@ -1,11 +1,10 @@
-export type RouteSection = "home" | "learn" | "tab" | "about" | "other";
+export type RouteSection = "learn" | "tab" | "about";
 
-export function routeSection(pathname: string): RouteSection {
-  if (pathname === "/") return "home";
+export function routeSection(pathname: string): RouteSection | null {
   if (pathname === "/learn" || pathname.startsWith("/learning/")) return "learn";
   if (pathname === "/tab" || pathname.startsWith("/tab/")) return "tab";
   if (pathname === "/about-me") return "about";
-  return "other";
+  return null;
 }
 
 export function shouldAnimateRoute(from: string, to: string): boolean {

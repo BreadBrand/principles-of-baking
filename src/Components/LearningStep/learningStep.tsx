@@ -29,7 +29,7 @@ const LearningStep = () => {
     <LessonLayout lesson={lesson}>
       <div className="stepContainer">
         <StepComponent />
-        <LearningFooter step={parseInt(step ?? '0')} />
+        <LearningFooter step={lesson} />
       </div>
     </LessonLayout>
   );
