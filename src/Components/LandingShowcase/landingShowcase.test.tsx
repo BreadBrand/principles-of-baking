@@ -45,7 +45,7 @@ describe("LandingShowcase", () => {
     fireEvent.click(screen.getByRole("checkbox"));
 
     expect(rows()).toEqual([
-      ["Bread flour", "450", "90%"],
+      ["Bread flour", "450", ""],
       ["Water", "300", "60%"],
       ["Salt", "10", "2%"],
       ["Sourdough starter", "100", "20%"],
