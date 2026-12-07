@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { FormattedMessage } from "react-intl";
 import "./learningStep.css";
 import LearningFooter from "../LearningFooter/learningFooter";
+import LessonLayout from "../LessonLayout/lessonLayout";
 import Step1 from "./Step1/step1";
 import Step2 from "./Step2/step2";
 import Step3 from "./Step3/step3";
@@ -22,11 +23,15 @@ const LearningStep = () => {
   //remove '1' if null return step not found
   const StepComponent = components[step ?? '1'] ?? StepNotFound;
 
+  const lesson = parseInt(step ?? '1');
+
   return (
-    <div className="stepContainer">
-      <StepComponent />
-      <LearningFooter step={parseInt(step ?? '0')} />
-    </div>
+    <LessonLayout lesson={lesson}>
+      <div className="stepContainer">
+        <StepComponent />
+        <LearningFooter step={lesson} />
+      </div>
+    </LessonLayout>
   );
 };
 

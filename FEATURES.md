@@ -39,12 +39,13 @@ Status: **shipped** works end to end, **partial** works but has a known gap, **s
 
 | Feature | Status | Entry points | Notes |
 |---|---|---|---|
-| Landing page | shipped | `Landing`, `public/images/hero-*.webp` | Hero is a preloaded WebP `srcset`, with a primary CTA to `/tab`. Link previews use `public/images/og-image.jpg`. |
-| Learning flow | shipped | `GetStarted`, `LearningStep`, `LearningStep/Step1`..`Step4`, `LearningFooter` | Routes `/learn` and `/learning/step/:step`. |
+| Landing page | shipped | `Landing`, `LandingShowcase`, `Utility/showcaseDough.ts`, `public/images/hero-*.webp` | Hero is a preloaded WebP `srcset`, with a primary CTA to `/tab`. Below it, a live mini scaler (loaves 1 to 4, dry yeast or sourdough) built on `scaleRecipe` and `useConvertYeast`, plus the Install App button when installing is possible. Link previews use `public/images/og-image.jpg`. |
+| Learning flow | shipped | `LessonLayout`, `GetStarted`, `LearningStep`, `LearningStep/Step1`..`Step4`, `LearningFooter`, `Utility/firstBakeRecipe.ts` | Routes `/learn` and `/learning/step/:step`. Every lesson sits in `LessonLayout` (a lesson rail on wide screens, the lesson name as the page heading on lessons 1 to 4). The first-bake page lists its ingredients through `formatIngredientDisplay`, with the shared `UnitToggle`. |
 | About page | shipped | `AboutMe` | |
 | Not-found page | shipped | `NotFound`, catch-all `*` route in `App.tsx` | Client-side only: the server still answers unknown URLs with HTTP 200 until Caddy is changed. Adds `noindex` while shown. |
 | Translations | shipped | `src/i18n/`, `src/i18n/locales/*.json` | en, es, fr, de, it, pt-BR, ja, zh-Hans. English loads eagerly, the rest lazily. New strings need an `id` and `defaultMessage`. |
 | Responsive header and side menu | shipped | `Header`, `SideDrawer`, `Context/DrawerProvider.tsx`, `Constants/breakpoints.ts` | Header collapses at 1100px, mobile layout at 480px; the pixel values are duplicated in `header.css`. |
+| Page transitions | shipped | `Components/ViewTransitionRouter`, `Utility/withViewTransitions.ts`, `Utility/routeSection.ts` | A 240 ms fade-and-rise of the page content through the View Transitions API; only `#main-content` is transitioned, so the header and page background never move, and the current nav link is underlined (`aria-current`). Skipped for reduced motion, for browsers without the API, and for moving between recipes on `/tab`. Every forward navigation also scrolls to the top (browser Back and Forward keep their place). |
 | Install as app (PWA) | shipped | `vite.config.ts` (`VitePWA`), `Hooks/useInstallPrompt.ts`, `Hooks/useIosInstallPrompt.ts`, `IosInstallPrompt` | |
 | Offline recipe viewing | shipped | `Utility/recipeCache.ts`, `Hooks/UseFetchRecipes.ts`, `Hooks/useOnlineStatus.ts`, `OfflineIndicator` | Last fetched list is cached in `localStorage`. Adding recipes needs a connection. |
 | SEO files | shipped | `public/sitemap.xml`, `public/robots.txt` | Sitemap is hand-written; a new route or learning step needs a manual entry. |

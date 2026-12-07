@@ -9,7 +9,8 @@ import GetStarted from './Components/GetStarted/getStarted';
 import LearningStep from './Components/LearningStep/learningStep';
 import AboutMe from './Components/AboutMe/aboutMe';
 import NotFound from './Components/NotFound/notFound';
-import { BrowserRouter as Router, Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router';
+import ViewTransitionRouter from './Components/ViewTransitionRouter/viewTransitionRouter';
 import { LoginModal } from './Components/Login/Login';
 import { Toast } from './Components/Toast/Toast';
 import { useAuth } from './Context/AuthContext';
@@ -83,7 +84,7 @@ function App() {
       <ToastContext.Provider value={toastActions}>
       <InstallPromptProvider>
       <DrawerProvider>
-      <Router>
+      <ViewTransitionRouter>
         <a className="skipLink" href="#main-content">
           {intl.formatMessage({ id: "app.skipToContent", defaultMessage: "Skip to main content" })}
         </a>
@@ -100,7 +101,7 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
           </main>
-        </Router>
+        </ViewTransitionRouter>
         <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
         <IosInstallPrompt />
         <div className="toastContainer">
