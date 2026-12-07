@@ -3,8 +3,7 @@ import { isFlour, isWater, isYeast, isStarter } from "../Utility/ingredientMatch
 
 export type { YeastType };
 
-// Parsed recipes may not have grams computed yet; fall back to quantity
-const g = (ing: Ingredient): number => ing.grams || ing.quantity;
+const gramsOrQuantity = (ing: Ingredient): number => ing.grams || ing.quantity;
 
 const useConvertYeast = () => {
   const convertYeast = (ingredients: Ingredient[], from: YeastType): Ingredient[] => {
@@ -16,7 +15,7 @@ const useConvertYeast = () => {
 
       const totalFlourGrams = ingredients
         .filter(i => isFlour(i.ingredientName))
-        .reduce((sum, i) => sum + g(i), 0);
+        .reduce((sum, i) => sum + gramsOrQuantity(i), 0);
 
       if (totalFlourGrams === 0) return ingredients;
 
@@ -25,22 +24,21 @@ const useConvertYeast = () => {
 
       const totalWaterGrams = ingredients
         .filter(i => isWater(i.ingredientName))
-        .reduce((sum, i) => sum + g(i), 0);
+        .reduce((sum, i) => sum + gramsOrQuantity(i), 0);
 
       return [
         ...ingredients
           .filter(i => !isYeast(i.ingredientName))
           .map(i => {
             if (isFlour(i.ingredientName)) {
-              const ratio = g(i) / totalFlourGrams;
+              const ratio = gramsOrQuantity(i) / totalFlourGrams;
               const subtract = half * ratio;
-              return { ...i, grams: Math.round(g(i) - subtract), quantity: Math.round(i.quantity - subtract) };
+              return { ...i, grams: Math.round(gramsOrQuantity(i) - subtract), quantity: Math.round(i.quantity - subtract) };
             }
             if (isWater(i.ingredientName)) {
-              // water density ≈ 1 g/ml in bread recipes; Grams and quantity track the same value
-              const ratio = g(i) / totalWaterGrams;
+              const ratio = gramsOrQuantity(i) / totalWaterGrams;
               const subtract = half * ratio;
-              return { ...i, grams: Math.max(0, Math.round(g(i) - subtract)), quantity: Math.max(0, Math.round(i.quantity - subtract)) };
+              return { ...i, grams: Math.max(0, Math.round(gramsOrQuantity(i) - subtract)), quantity: Math.max(0, Math.round(i.quantity - subtract)) };
             }
             return i;
           }),
@@ -59,37 +57,36 @@ const useConvertYeast = () => {
       const starterIngredient = ingredients.find(i => isStarter(i.ingredientName));
       if (!starterIngredient) return ingredients;
 
-      const starterGrams = g(starterIngredient);
+      const starterGrams = gramsOrQuantity(starterIngredient);
       const half = starterGrams / 2;
 
       const nonStarter = ingredients.filter(i => !isStarter(i.ingredientName));
 
       const totalFlourGrams = nonStarter
         .filter(i => isFlour(i.ingredientName))
-        .reduce((sum, i) => sum + g(i), 0);
+        .reduce((sum, i) => sum + gramsOrQuantity(i), 0);
 
       const totalWaterGrams = nonStarter
         .filter(i => isWater(i.ingredientName))
-        .reduce((sum, i) => sum + g(i), 0);
+        .reduce((sum, i) => sum + gramsOrQuantity(i), 0);
 
       const restoredIngredients = nonStarter.map(i => {
           if (isFlour(i.ingredientName)) {
-            const ratio = totalFlourGrams > 0 ? g(i) / totalFlourGrams : 1;
+            const ratio = totalFlourGrams > 0 ? gramsOrQuantity(i) / totalFlourGrams : 1;
             const add = half * ratio;
-            return { ...i, grams: Math.round(g(i) + add), quantity: Math.round(i.quantity + add) };
+            return { ...i, grams: Math.round(gramsOrQuantity(i) + add), quantity: Math.round(i.quantity + add) };
           }
           if (isWater(i.ingredientName)) {
-            // water density ≈ 1 g/ml in bread recipes; Grams and quantity track the same value
-            const ratio = totalWaterGrams > 0 ? g(i) / totalWaterGrams : 1;
+            const ratio = totalWaterGrams > 0 ? gramsOrQuantity(i) / totalWaterGrams : 1;
             const add = half * ratio;
-            return { ...i, grams: Math.round(g(i) + add), quantity: Math.round(i.quantity + add) };
+            return { ...i, grams: Math.round(gramsOrQuantity(i) + add), quantity: Math.round(i.quantity + add) };
           }
           return i;
         });
 
       const restoredFlourGrams = restoredIngredients
         .filter(i => isFlour(i.ingredientName))
-        .reduce((sum, i) => sum + g(i), 0);
+        .reduce((sum, i) => sum + gramsOrQuantity(i), 0);
 
       const yeastGrams = Math.round(restoredFlourGrams * 0.01);
 

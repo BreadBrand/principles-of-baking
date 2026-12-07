@@ -3,7 +3,6 @@
   color: var(--text-color);
 }
 
-/* ── Hero zone ── */
 .heroZone {
   display: flex;
   flex-direction: column;
@@ -66,7 +65,6 @@
   opacity: 0.9;
 }
 
-/* ── Content zone ── */
 .contentZone {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -114,7 +112,6 @@
   margin: 0;
 }
 
-/* ── Mobile ── */
 @media (max-width: 480px) {
   .aboutMeContainer {
     padding-top: 100px;

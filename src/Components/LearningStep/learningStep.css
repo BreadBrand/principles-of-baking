@@ -154,7 +154,6 @@
   margin-bottom: 0;
 }
 
-/* breakpoints */
 @media (max-width: 768px) {
   .stepContent {
     font-size: 1.05rem;

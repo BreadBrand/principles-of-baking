@@ -20,7 +20,6 @@ const StepNotFound: React.FC = () => <div><FormattedMessage id="learningStep.not
 const LearningStep = () => {
   const { step } = useParams<{ step: string }>();
 
-  //remove '1' if null return step not found
   const StepComponent = components[step ?? '1'] ?? StepNotFound;
 
   const lesson = parseInt(step ?? '1');

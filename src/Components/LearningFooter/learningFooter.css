@@ -16,7 +16,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* mobile styles */
 @media (max-width: 480px) {
   .footerContainer {
     gap: 1rem;
