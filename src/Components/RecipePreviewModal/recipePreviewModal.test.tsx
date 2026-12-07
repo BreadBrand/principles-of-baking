@@ -2,9 +2,6 @@ import { screen, fireEvent } from "@testing-library/react";
 import { renderWithIntl as render } from "../../test/renderWithIntl";
 import { describe, it, expect, vi } from "vitest";
 
-// RecipePreviewModal pulls in useCreateRecipe -> firebase.ts, which calls getAuth() at module
-// load time. That throws in jsdom without real Firebase config env vars. Nothing in these tests
-// exercises auth/save, so a minimal mock avoids the real Firebase SDK entirely.
 vi.mock("../../firebase", () => ({ auth: { currentUser: null } }));
 
 const { createRecipe } = vi.hoisted(() => ({
@@ -47,7 +44,6 @@ describe("RecipePreviewModal — section header rename", () => {
     const input = screen.getByLabelText("ingredient section label") as HTMLInputElement;
 
     fireEvent.change(input, { target: { value: "" } });
-    // The header input must still exist and be editable, not have vanished.
     expect(screen.getByLabelText("ingredient section label")).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("ingredient section label"), { target: { value: "Renamed Section" } });

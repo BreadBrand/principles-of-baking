@@ -44,12 +44,7 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
-          // react-router client routes (e.g. /tab, /learn/step/2) are not real
-          // files — without this, reloading one of those routes offline gets a
-          // network error instead of falling back to the cached SPA shell.
           navigateFallback: '/index.html',
-          // Never let the SPA-fallback rewrite an API call into index.html;
-          // /api/* must fail through to UseFetchRecipes' own cache fallback.
           navigateFallbackDenylist: [/^\/api\//],
         },
       }),

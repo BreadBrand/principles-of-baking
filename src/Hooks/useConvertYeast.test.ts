@@ -90,9 +90,6 @@ describe("useConvertYeast", () => {
     });
 
     it("distributes flour reduction proportionally across multiple flour types", () => {
-      // 300g bread flour + 200g whole wheat = 500g total; starter = 100g, half = 50g
-      // bread flour: ratio 0.6, subtract 30 → 270g
-      // whole wheat: ratio 0.4, subtract 20 → 180g
       const multiFlourRecipe = [
         makeIngredient({ ingredientName: "bread flour", grams: 300, quantity: 300, unit: "g" }),
         makeIngredient({ ingredientName: "whole wheat flour", grams: 200, quantity: 200, unit: "g" }),
@@ -105,9 +102,6 @@ describe("useConvertYeast", () => {
     });
 
     it("distributes water reduction proportionally across multiple water entries", () => {
-      // warm water 260g + cold water 65g = 325g total; starter = 100g, half = 50g
-      // warm water: ratio 0.8, subtract 40 → 220g
-      // cold water: ratio 0.2, subtract 10 → 55g
       const multiWaterRecipe = [
         makeIngredient({ ingredientName: "bread flour", grams: 500, quantity: 500, unit: "g" }),
         makeIngredient({ ingredientName: "warm water", grams: 260, quantity: 260, unit: "ml" }),
@@ -183,9 +177,6 @@ describe("useConvertYeast", () => {
     });
 
     it("distributes flour restoration proportionally across multiple flour types", () => {
-      // 270g bread flour + 180g whole wheat = 450g total; starter = 100g, half = 50g
-      // bread flour: ratio 0.6, add 30 → 300g
-      // whole wheat: ratio 0.4, add 20 → 200g
       const multiFlourSourdough = [
         makeIngredient({ ingredientName: "bread flour", grams: 270, quantity: 270, unit: "g" }),
         makeIngredient({ ingredientName: "whole wheat flour", grams: 180, quantity: 180, unit: "g" }),
@@ -198,9 +189,6 @@ describe("useConvertYeast", () => {
     });
 
     it("distributes water restoration proportionally across multiple water entries", () => {
-      // warm water 220g + cold water 55g = 275g total; starter = 100g, half = 50g
-      // warm water: ratio 0.8, add 40 → 260g
-      // cold water: ratio 0.2, add 10 → 65g
       const multiWaterSourdough = [
         makeIngredient({ ingredientName: "bread flour", grams: 450, quantity: 450, unit: "g" }),
         makeIngredient({ ingredientName: "warm water", grams: 220, quantity: 220, unit: "ml" }),
@@ -233,8 +221,6 @@ describe("useConvertYeast", () => {
       const result = convertYeast(multiPhaseSourdough, "sourdough");
       const yeastIng = result.find(i => i.ingredientName === "active dry yeast");
       expect(yeastIng).toBeDefined();
-      // Restored flour total after adding back the starter's flour share, summed across every
-      // subsection's flour-named ingredient — not just whichever phase the starter itself was in.
       const restoredFlourTotal = result
         .filter(i => i.ingredientName.toLowerCase().includes("flour"))
         .reduce((sum, i) => sum + i.grams, 0);

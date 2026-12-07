@@ -107,8 +107,6 @@
   display: none;
 }
 
-
-/* --- MOBILE DRAWER --- */
 .mobileButtons {
   display: none;
 }
@@ -123,7 +121,6 @@
   z-index: 120;
 }
 
-/* --- ULTRAWIDE CONSTRAINT --- */
 @media (min-width: 2200px) {
   .navContainer {
     max-width: 1920px;
@@ -153,7 +150,6 @@
   }
 }
 
-/* --- RESPONSIVE BREAKPOINT --- */
 @media (max-width: 480px) {
 
   .headerContainer {

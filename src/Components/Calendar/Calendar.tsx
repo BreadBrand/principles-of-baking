@@ -17,7 +17,6 @@ const Calendar = () => {
     intl.formatDate(new Date(2024, 0, 7 + index), { weekday: "long" }),
   );
 
-  // Use currentTarget to always get the .day wrapper div, even if clicking the number text
   const dayOnClick = (e: MouseEvent<HTMLElement>) => {
     console.log(e.currentTarget);
   };

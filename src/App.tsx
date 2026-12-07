@@ -33,16 +33,6 @@ function App() {
   const toastActions = useMemo(() => ({ addToast }), [addToast]);
   const recipeActions = useMemo(() => ({ refreshRecipes: refresh }), [refresh]);
 
-  // Closing the login modal on a successful sign-in is a pure, idempotent state
-  // update (always sets to the same fixed value), so it's handled with React's
-  // "adjust state during render" pattern rather than in the effect below -- this
-  // also correctly reacts to the `user` transition regardless of whether it comes
-  // from this tab's own login or a cross-tab auth-state sync (Firebase broadcasts
-  // auth changes across tabs), since both update the same `user` value from
-  // Context. Needs its own useState-tracked previous value (a ref won't work here
-  // -- refs don't participate in render bailout/retry) distinct from the `prevUser`
-  // ref below, which the toast effect uses for a different purpose at a different
-  // time (after commit, not during render).
   const [prevUserForModalClose, setPrevUserForModalClose] = useState(user);
   if (user !== prevUserForModalClose) {
     setPrevUserForModalClose(user);
