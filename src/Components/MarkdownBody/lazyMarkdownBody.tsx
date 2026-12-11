@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import './lazyMarkdownBody.css';
 
 const MarkdownBody = lazy(() => import('./markdownBody'));
 
