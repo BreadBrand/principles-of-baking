@@ -1,0 +1,83 @@
+.markdownBody {
+  line-height: 1.7;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.markdownBody > :first-child {
+  margin-top: 0;
+}
+
+.markdownBody h1,
+.markdownBody h2,
+.markdownBody h3,
+.markdownBody h4 {
+  margin: 2rem 0 0.75rem;
+  line-height: 1.25;
+  color: var(--accent-color);
+}
+
+.markdownBody p,
+.markdownBody ul,
+.markdownBody ol {
+  margin: 0 0 1.1rem;
+}
+
+.markdownBody a {
+  color: var(--link-color);
+}
+
+.markdownBody a:hover {
+  color: var(--link-hover-color);
+}
+
+.markdownBody pre {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #0d1117;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.markdownBody pre code.hljs {
+  padding: 0;
+  background: transparent;
+}
+
+.markdownBody :not(pre) > code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: rgba(var(--scrim-rgb), 0.5);
+  font-size: 0.9em;
+}
+
+.markdownBody blockquote {
+  margin: 0 0 1.1rem;
+  padding: 0.25rem 1rem;
+  border-left: 3px solid var(--accent-secondary-color);
+  opacity: 0.9;
+}
+
+.markdownBody img {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdownBody table {
+  display: block;
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.markdownBody th,
+.markdownBody td {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--divider-color);
+}
+
+.markdownBodyLoading {
+  min-height: 12rem;
+}
