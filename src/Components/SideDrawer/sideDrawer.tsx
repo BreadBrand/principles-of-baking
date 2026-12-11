@@ -45,6 +45,9 @@ const SideDrawer = ({ openLogin }: SideDrawerProps) => {
           <Link to="/tab" onClick={closeDrawer}>
             <FormattedMessage id="sideDrawer.recipes" defaultMessage="Recipes and more" />
           </Link>
+          <Link to="/blog" onClick={closeDrawer}>
+            <FormattedMessage id="sideDrawer.blog" defaultMessage="Blog" />
+          </Link>
           <Link to="/about-me" onClick={closeDrawer}>
             <FormattedMessage id="sideDrawer.about" defaultMessage="About me" />
           </Link>

@@ -8,6 +8,8 @@ describe("routeSection", () => {
     expect(routeSection("/tab")).toBe("tab");
     expect(routeSection("/tab/recipes/abc")).toBe("tab");
     expect(routeSection("/about-me")).toBe("about");
+    expect(routeSection("/blog")).toBe("blog");
+    expect(routeSection("/blog/learning-go")).toBe("blog");
   });
 
   it("has no section for the home page or unknown paths", () => {
@@ -15,6 +17,7 @@ describe("routeSection", () => {
     expect(routeSection("/nope")).toBeNull();
     expect(routeSection("/learning")).toBeNull();
     expect(routeSection("/tabs")).toBeNull();
+    expect(routeSection("/blogger")).toBeNull();
   });
 });
 
@@ -24,6 +27,8 @@ describe("shouldAnimateRoute", () => {
     expect(shouldAnimateRoute("/learn", "/tab")).toBe(true);
     expect(shouldAnimateRoute("/tab", "/about-me")).toBe(true);
     expect(shouldAnimateRoute("/about-me", "/missing")).toBe(true);
+    expect(shouldAnimateRoute("/blog", "/blog/learning-go")).toBe(true);
+    expect(shouldAnimateRoute("/about-me", "/blog")).toBe(true);
   });
 
   it("animates a move between lessons", () => {
