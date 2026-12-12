@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import useFetchPost from './useFetchPost';
 import { type Post } from '../types/post';
 
@@ -84,5 +84,38 @@ describe('useFetchPost', () => {
     expect(result.current.loading).toBe(true);
     expect(result.current.post).toBeNull();
     await waitFor(() => expect(result.current.post?.slug).toBe('second'));
+  });
+
+  it('ignores a late response for a slug that is no longer current', async () => {
+    let resolveFirst: (value: Response) => void = () => {};
+    const pendingFirst = new Promise<Response>((resolve) => {
+      resolveFirst = resolve;
+    });
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+      if (String(input).endsWith('/first')) return pendingFirst;
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: async () => ({ ...post, slug: 'second' }),
+      } as Response);
+    });
+
+    const { result, rerender } = renderHook(({ slug }) => useFetchPost(slug), {
+      initialProps: { slug: 'first' },
+    });
+    rerender({ slug: 'second' });
+    await waitFor(() => expect(result.current.post?.slug).toBe('second'));
+
+    await act(async () => {
+      resolveFirst({
+        ok: true,
+        status: 200,
+        json: async () => ({ ...post, slug: 'first' }),
+      } as Response);
+      await pendingFirst;
+    });
+
+    expect(result.current.post?.slug).toBe('second');
+    expect(result.current.loading).toBe(false);
   });
 });

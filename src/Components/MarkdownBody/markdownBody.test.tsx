@@ -19,11 +19,17 @@ describe('MarkdownBody', () => {
     expect(container.querySelector('img')).toBeNull();
   });
 
-  it('neutralises javascript: links', () => {
-    render(<MarkdownBody source="[click me](javascript:alert(1))" />);
+  it.each([
+    ['javascript:', 'javascript:alert(1)'],
+    ['data:', 'data:text/html,x'],
+    ['vbscript:', 'vbscript:msgbox(1)'],
+  ])('neutralises %s links', (scheme, url) => {
+    render(<MarkdownBody source={`[click me](${url})`} />);
 
-    const href = screen.getByText('click me').closest('a')?.getAttribute('href') ?? '';
-    expect(href.toLowerCase()).not.toContain('javascript:');
+    const link = screen.getByText('click me').closest('a');
+    expect(link).not.toBeNull();
+    const href = link?.getAttribute('href') ?? '';
+    expect(href.toLowerCase()).not.toContain(scheme);
   });
 
   it('opens links in a new tab without leaking the opener', () => {

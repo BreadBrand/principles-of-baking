@@ -33,6 +33,7 @@
 .blogListItemTitle {
   margin: 0 0 0.4rem;
   font-size: 1.35rem;
+  overflow-wrap: anywhere;
 }
 
 .blogListItemTitle a {
@@ -48,4 +49,5 @@
 .blogListItemSummary {
   margin: 0.75rem 0 0;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
