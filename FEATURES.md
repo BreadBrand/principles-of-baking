@@ -28,6 +28,14 @@ Status: **shipped** works end to end, **partial** works but has a known gap, **s
 | Add recipe by pasting text | shipped | `CopyPasteInputForm`, `RecipePreviewModal`, `Hooks/useParseRecipe.ts`, `Hooks/UseCreateRecipe.ts` | Owner only. Parse, review and edit in the modal, then save. "Enter manually" is the fallback when parsing fails. |
 | Parse confidence score | partial | `RecipePreviewModal` | Score is the backend's naive heuristic. |
 
+## Blog
+
+| Feature | Status | Entry points | Notes |
+|---|---|---|---|
+| Read posts | partial | `BlogList`, `BlogPost`, `PostMeta`, `Hooks/useFetchPosts.ts`, `Hooks/useFetchPost.ts`, `MarkdownBody` | Routes `/blog` and `/blog/:slug`. Reading only: posts are created through the API until the editor ships. Markdown renders without raw HTML; the renderer is lazily loaded. |
+| Write, edit and publish posts | not built | none | Backend endpoints exist (`POST`/`PUT`/`DELETE /api/posts`, `GET /api/posts/drafts`); the owner editor is stage 2. |
+| Per-post link previews | not built | none | Stage 3. Shared post links show the generic site card until then. |
+
 ## Access and accounts
 
 | Feature | Status | Entry points | Notes |
@@ -56,3 +64,4 @@ Status: **shipped** works end to end, **partial** works but has a known gap, **s
 - Parse confidence is a naive heuristic, not a diff against the source text.
 - The secondary button variant fails contrast and is still to be redesigned.
 - French with the Install App button overflows the header between 1100px and about 1230px.
+- `npm run i18n:extract` is unsafe until `en.json` is reconciled with the source: it rewrites unrelated `en.json` keys (changes `copyPasteInputForm.helper`, drops five `ingredientName.*` keys that are used dynamically), so add new keys to `en.json` by hand.
