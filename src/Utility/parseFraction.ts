@@ -13,10 +13,8 @@ export const parseFraction = (s: string): number | null => {
     normalized = normalized.split(unicode).join(ascii);
   }
 
-  // Plain integer or decimal (no negatives)
   if (/^\d+(\.\d+)?$/.test(normalized)) return parseFloat(normalized);
 
-  // Simple fraction: a/b
   const simple = normalized.match(/^(\d+)\/(\d+)$/);
   if (simple) {
     const den = parseInt(simple[2], 10);
@@ -24,7 +22,6 @@ export const parseFraction = (s: string): number | null => {
     return parseInt(simple[1], 10) / den;
   }
 
-  // Mixed number: w a/b
   const mixed = normalized.match(/^(\d+)\s+(\d+)\/(\d+)$/);
   if (mixed) {
     const den = parseInt(mixed[3], 10);

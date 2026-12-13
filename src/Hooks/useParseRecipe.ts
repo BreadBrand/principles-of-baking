@@ -3,6 +3,15 @@ import { RecipeDTO } from "../types/dto";
 import { auth } from "../firebase";
 import { getAuthToken, buildApiUrl } from "../Utility/apiClient";
 
+const parseErrorBody = (body: string, fallbackMessage: string): { message: string; errorCode: string } => {
+  try {
+    const parsed = JSON.parse(body);
+    return { message: parsed.message || fallbackMessage, errorCode: parsed.error || "" };
+  } catch {
+    return { message: fallbackMessage, errorCode: "" };
+  }
+};
+
 export type ParseError = { kind: "empty" } | { kind: "failed"; message: string | null };
 
 interface ParseResult {
@@ -45,15 +54,7 @@ export function useParseRecipe(): ParseResult {
 
       if (!response.ok) {
         const body = await response.text();
-        let message = body || `Server returned ${response.status}`;
-        let errorCode = "";
-        try {
-          const parsed = JSON.parse(body);
-          message = parsed.message || message;
-          errorCode = parsed.error || "";
-        } catch {
-          // body wasn't valid JSON — fall back to the raw text message set above
-        }
+        const { message, errorCode } = parseErrorBody(body, body || `Server returned ${response.status}`);
         if (errorCode === "PARSE_FAILED") setParseFailed(true);
         throw new Error(message);
       }

@@ -23,9 +23,6 @@ const Header = ({ openLogin }: HeaderProps) => {
   const intl = useIntl();
   const { openDrawer, closeDrawer, openRecipeDrawer, selectedId, activeTab } = useDrawer();
   const location = useLocation();
-  // Covers both /tab and /tab/recipes/:id (shareable recipe URLs push the
-  // latter when a recipe is selected) -- a strict "/tab" match would hide
-  // the mobile drawer-reopen button as soon as a recipe was selected.
   const isTabPage = location.pathname.startsWith("/tab");
   const section = routeSection(location.pathname);
   const currentIf = (target: RouteSection) => (section === target ? "page" : undefined);

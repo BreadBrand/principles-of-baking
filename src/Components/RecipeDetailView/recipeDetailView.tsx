@@ -26,8 +26,6 @@ function inferInitialUnit(recipe: Recipe | null): string {
   return isVolumeBased ? "cups" : "g";
 }
 
-// Component is remounted via `key={recipe.id}` at each call site, so these
-// lazy initializers re-run per recipe without needing an effect to sync them.
 const RecipeDetailView = ({ recipe }: RecipeDetailViewProps) => {
   const [unit, setUnit] = useState(() => inferInitialUnit(recipe));
   const [yeastType, setYeastType] = useState<YeastType>(() => recipe ? inferBaseYeastType(recipe) : "dry");

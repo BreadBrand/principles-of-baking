@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { Recipe, Ingredient } from '../types/models';
 import { saveRecipesToCache, loadRecipesFromCache } from '../Utility/recipeCache';
 
-// Handles documents written before the doughIngredients migration
 type RawRecipeDoc = Omit<Recipe, 'doughIngredients' | 'otherIngredients'> & {
   doughIngredients?: Ingredient[];
   otherIngredients?: Ingredient[];

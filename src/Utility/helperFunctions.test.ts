@@ -2,7 +2,6 @@ import { toFraction, tbspToFraction } from "./helperFunctions";
 import { describe, it, expect } from "vitest";
 
 describe("toFraction", () => {
-  // Whole numbers
   it("returns whole number when remainder is negligible", () => {
     expect(toFraction(2.02)).toBe("2");
   });
@@ -10,15 +9,13 @@ describe("toFraction", () => {
     expect(toFraction(0)).toBe("0");
   });
 
-  // The carry-over bug
   it("carries over to whole when remainder rounds to 1", () => {
-    expect(toFraction(2.97)).toBe("3"); // was returning "2 1"
+    expect(toFraction(2.97)).toBe("3");
   });
   it("returns whole number string when decimal is exactly 3", () => {
     expect(toFraction(3)).toBe("3");
   });
 
-  // Standard fractions
   it("handles 0.5", () => expect(toFraction(0.5)).toBe("½"));
   it("handles 0.25", () => expect(toFraction(0.25)).toBe("¼"));
   it("handles 0.75", () => expect(toFraction(0.75)).toBe("¾"));
@@ -26,7 +23,6 @@ describe("toFraction", () => {
   it("handles 1.333 — no ⅓ cup, shows compound", () => {
     expect(toFraction(1.333)).toBe("1 ¼ + ⅛");
   });
-  // Second fraction (compound) cases
   it("handles compound fraction like 1.375 - no 3/8 cup exists so shows compound", () => {
     expect(toFraction(1.375)).toBe("1 ¼ + ⅛");
   });

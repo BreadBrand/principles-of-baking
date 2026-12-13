@@ -14,7 +14,6 @@
   }
 }
 
-/* Backdrop */
 .modalOverlay {
   position: fixed;
   inset: 0;
@@ -28,7 +27,6 @@
   backdrop-filter: blur(4px);
 }
 
-/* Modal Container */
 .parseModalContent {
   background: rgba(var(--accent-secondary-color-rgb), 0.1);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
@@ -45,7 +43,6 @@
   animation: modalPop 0.25s ease-out;
 }
 
-/* Headings */
 .parseModalContent h1 {
   font-size: 1.6rem;
   margin-bottom: 0.5rem;
@@ -61,14 +58,12 @@
   font-weight: 500;
 }
 
-/* Description Text */
 .recipeDescription {
   font-size: 1rem;
   line-height: 1.5;
   margin-bottom: 1rem;
 }
 
-/* Ingredient & Instruction Lists */
 .parseModalContent ul:not(.ingredientEditList),
 .parseModalContent ol:not(.instructionEditList) {
   margin-left: 1.5rem;
@@ -80,7 +75,6 @@
   line-height: 1.4;
 }
 
-/* Action Buttons */
 .modalActions {
   display: flex;
   justify-content: flex-end;
@@ -90,7 +84,6 @@
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* Confidence section */
 .confidenceSection {
   margin: 1.25rem 0;
   padding: 0.75rem 1rem;
@@ -120,7 +113,6 @@
   font-size: 0.85rem;
 }
 
-/* Metadata row (servings, times) */
 .detailsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
@@ -134,13 +126,11 @@
   gap: 0.25rem;
 }
 
-/* Ingredients that failed to parse */
 .parseWarning {
   opacity: 0.65;
   font-style: italic;
 }
 
-/* Scrollbar for long recipes */
 .parseModalContent::-webkit-scrollbar {
   width: 8px;
 }
@@ -152,7 +142,6 @@
   background-color: rgba(255, 255, 255, 0.35);
 }
 
-/* Editable inputs — base */
 .editInput {
   width: 100%;
   box-sizing: border-box;
@@ -171,7 +160,6 @@
   outline-offset: 1px;
 }
 
-/* Title input — larger variant */
 .titleInput {
   font-size: 1.4rem;
   font-weight: 600;
@@ -181,14 +169,12 @@
   margin-bottom: 1rem;
 }
 
-/* Ingredient list */
 .ingredientEditList {
   list-style: none;
   padding: 0;
   margin: 0 0 4px;
 }
 
-/* Ingredient card row */
 .ingredientRow {
   background: rgba(var(--accent-secondary-color-rgb), 0.08);
   border: 1px solid rgba(var(--accent-secondary-color-rgb), 0.2);
@@ -201,7 +187,6 @@
   align-items: end;
 }
 
-/* Ingredient subsection group header (e.g. "Tangzhong", "Main Dough") */
 .phaseHeaderRow {
   margin-bottom: 0.4rem;
 }
@@ -215,7 +200,6 @@
   max-width: 260px;
 }
 
-/* Small label above each field */
 .fieldLabel {
   display: block;
   font-size: 0.62rem;
@@ -225,7 +209,6 @@
   margin-bottom: 3px;
 }
 
-/* Remove (×) button */
 .removeBtn {
   background: rgba(var(--accent-secondary-color-rgb), 0.12);
   border: 1px solid rgba(var(--accent-secondary-color-rgb), 0.25);
@@ -249,7 +232,6 @@
   color: rgba(var(--text-color-rgb), 0.85);
 }
 
-/* Add row / add step button */
 .addRowBtn {
   background: transparent;
   border: 1px dashed rgba(var(--accent-secondary-color-rgb), 0.35);
@@ -270,7 +252,6 @@
   color: var(--accent-secondary-color);
 }
 
-/* Instruction ordered list */
 .instructionEditList {
   list-style: none;
   padding: 0;
@@ -281,7 +262,6 @@
   gap: 8px;
 }
 
-/* Instruction step row */
 .instructionRow {
   display: flex;
   gap: 10px;
@@ -289,7 +269,6 @@
   counter-increment: steps;
 }
 
-/* Step number bubble — matches recipeDetailView counter style */
 .instructionRow::before {
   content: counter(steps);
   flex-shrink: 0;
@@ -306,14 +285,12 @@
   margin-top: 6px;
 }
 
-/* Instruction textarea */
 .instInput {
   flex: 1;
   resize: vertical;
   min-height: 52px;
 }
 
-/* Manual entry banner */
 .parseBanner {
   background: rgba(var(--review-color-rgb), 0.12);
   border: 1px solid rgba(var(--review-color-rgb), 0.35);
@@ -325,14 +302,12 @@
   line-height: 1.45;
 }
 
-/* Inline error message */
 .errorText {
   color: var(--review-color);
   font-size: 0.85rem;
   margin: 0;
 }
 
-/* Original recipe text */
 .originalTextSection {
   margin-bottom: 1rem;
 }

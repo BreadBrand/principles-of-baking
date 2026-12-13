@@ -61,7 +61,6 @@
   color: var(--accent-color);
 }
 
-/* Backdrop overlay */
 .drawerOverlay {
   position: fixed;
   top: 0;
@@ -80,7 +79,6 @@
   pointer-events: auto;
 }
 
-/* --- RESPONSIVE BREAKPOINT --- */
 @media (max-width: 480px) {
   .sideDrawer {
     width: 220px;

@@ -34,9 +34,6 @@ const scaledIngredients = [
   { ingredientName: "salt", grams: 5 },
 ];
 
-// bread flour 100bp, water 60bp, scalded flour 20bp (scald), powdered sugar 0bp
-// originalDoughWeight (bp > 0) = 100 + 60 + 20 = 180
-// totalBasePct = 100 + 60 + 20 = 180
 const mixedIngredients: Ingredient[] = [
   makeIngredient({ ingredientName: "bread flour", grams: 100, quantity: 100, unit: "grams", bakerPercentage: 100 }),
   makeIngredient({ ingredientName: "water", grams: 60, quantity: 60, unit: "ml", bakerPercentage: 60 }),
@@ -82,24 +79,20 @@ describe("scaleRecipe", () => {
   });
 
   it("scales zero-bakerPercentage ingredients by yield ratio relative to original dough weight", () => {
-    // originalDoughWeight = 180, targetDough = 360 → yieldRatio = 2
     const result = scaleRecipe(mixedIngredients, 360);
     expect(result.find(i => i.ingredientName === "powdered sugar")?.grams).toBe(100);
   });
 
   it("uses stored grams (not quantity) for non-gram unit zero-bp ingredients", () => {
-    // simulates icing with unit="count" — quantity (2) is useless; grams (80) is what scales
     const withCountUnit = [
       ...mixedIngredients.slice(0, 3),
       makeIngredient({ ingredientName: "egg icing", grams: 80, quantity: 2, unit: "count", bakerPercentage: 0 }),
     ];
-    // originalDoughWeight = 100+60+20 = 180, targetDough = 360, yieldRatio = 2
     const result = scaleRecipe(withCountUnit, 360);
     expect(result.find(i => i.ingredientName === "egg icing")?.grams).toBe(160);
   });
 
   it("preserves zero-bakerPercentage ingredient grams when target equals original dough weight", () => {
-    // yieldRatio = 180/180 = 1, so icing stays the same
     const result = scaleRecipe(mixedIngredients, 180);
     expect(result.find(i => i.ingredientName === "powdered sugar")?.grams).toBe(50);
   });
@@ -146,7 +139,6 @@ describe("buildScaledRecipe", () => {
         makeIngredient({ ingredientName: "baking powder", grams: 24, quantity: 4.8, unit: "tsp", bakerPercentage: 5.88, densityGPerMl: 0.8 }),
       ],
     };
-    // scaled to half: 24g → 12g, so quantity should halve from 4.8 to 2.4 tsp
     const result = buildScaledRecipe(recipeWithTsp, [
       ...scaledIngredients,
       { ingredientName: "baking powder", grams: 12 },
@@ -176,9 +168,6 @@ describe("buildScaledRecipe", () => {
   });
 
   it("scales count-unit ingredients by yield ratio even when stored bakerPercentage is wrong", () => {
-    // Regression: server sometimes stores bakerPercentage for count ingredients based on
-    // the COUNT value rather than the gram weight, producing a near-zero si.grams and
-    // a near-zero scaleFactor that collapses the egg count to 0.
     const recipeWithEgg: Recipe = {
       ...baseRecipe,
       doughIngredients: [
@@ -186,8 +175,6 @@ describe("buildScaledRecipe", () => {
         makeIngredient({ ingredientName: "egg", grams: 131, quantity: 2.625, unit: "count", bakerPercentage: 0.64, densityGPerMl: 0 }),
       ],
     };
-    // originalDoughWeight for bp>0 ingredients = 500+350+10+131(egg) = 991; target = 430
-    // yieldRatio = 430/991 ≈ 0.434; expected egg count = 2.625 * 0.434 ≈ 1.139
     const originalDoughWeight = 500 + 350 + 10 + 131;
     const result = buildScaledRecipe(
       recipeWithEgg,

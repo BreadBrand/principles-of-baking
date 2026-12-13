@@ -7,7 +7,6 @@ type NavigatorWithStandalone = Navigator & { standalone?: boolean };
 function isIosDevice(): boolean {
   const ua = window.navigator.userAgent;
   const isIphoneOrIpod = /iPhone|iPod/.test(ua);
-  // iPadOS Safari reports as "Macintosh" with touch support, unlike a real Mac.
   const isIpad =
     /iPad/.test(ua) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
