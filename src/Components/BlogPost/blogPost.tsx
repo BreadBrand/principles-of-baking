@@ -30,7 +30,7 @@ const BlogPost = () => {
       {post && (
         <article>
           <h1 className="blogPostTitle">{post.title}</h1>
-          <PostMeta publishedAt={post.publishedAt} tags={post.tags} />
+          <PostMeta publishedAt={post.publishedAt} category={post.category} tags={post.tags} />
           <div className="blogPostBody">
             <LazyMarkdownBody source={post.body} />
           </div>

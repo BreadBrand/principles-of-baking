@@ -10,6 +10,9 @@ import LearningStep from './Components/LearningStep/learningStep';
 import AboutMe from './Components/AboutMe/aboutMe';
 import BlogList from './Components/BlogList/blogList';
 import BlogPost from './Components/BlogPost/blogPost';
+import OwnerRoute from './Components/OwnerRoute/ownerRoute';
+import NewPostPage from './Components/PostEditor/newPostPage';
+import EditPostPage from './Components/PostEditor/editPostPage';
 import NotFound from './Components/NotFound/notFound';
 import { Route, Routes } from 'react-router';
 import ViewTransitionRouter from './Components/ViewTransitionRouter/viewTransitionRouter';
@@ -90,6 +93,8 @@ function App() {
             <Route path="/learn" element={<GetStarted />} />
             <Route path="/learning/step/:step" element={<LearningStep />} />
             <Route path="/blog" element={<BlogList />} />
+            <Route path="/blog/new" element={<OwnerRoute><NewPostPage /></OwnerRoute>} />
+            <Route path="/blog/:id/edit" element={<OwnerRoute><EditPostPage /></OwnerRoute>} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/about-me" element={<AboutMe />} />
             <Route path="*" element={<NotFound />} />

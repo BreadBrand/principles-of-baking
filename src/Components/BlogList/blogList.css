@@ -39,15 +39,34 @@
 .blogListItemTitle a {
   color: var(--accent-color);
   text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 2px;
+  padding-bottom: 2px;
 }
 
 .blogListItemTitle a:hover,
 .blogListItemTitle a:focus-visible {
-  text-decoration: underline;
+  color: var(--accent-color);
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blogListItemTitle a {
+    transition: background-size 250ms ease;
+  }
+}
+
+.blogListItemTitle a:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .blogListItemSummary {
   margin: 0.75rem 0 0;
   line-height: 1.55;
   overflow-wrap: anywhere;
+}
+
+.blogListOwnerBar {
+  margin: 0 0 1.5rem;
 }
