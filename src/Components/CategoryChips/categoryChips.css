@@ -1,0 +1,28 @@
+.categoryChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+}
+
+.categoryChip {
+  min-height: 44px;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid rgba(var(--accent-color-rgb), 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.categoryChip[aria-pressed="true"] {
+  background: rgba(var(--accent-color-rgb), 0.2);
+  border-color: rgba(var(--accent-color-rgb), 0.8);
+  font-weight: 600;
+}
+
+.categoryChip:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}

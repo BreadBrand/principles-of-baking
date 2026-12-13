@@ -18,7 +18,7 @@ const post: Post = {
   summary: 'Notes on learning Go.',
   body: 'Hello **world**',
   tags: ['go'],
-  category: 'tech',
+  category: 'bread',
   status: 'published',
   createdAt: '2026-03-04T12:00:00Z',
   updatedAt: '2026-03-04T12:00:00Z',
@@ -43,6 +43,14 @@ describe('BlogPost', () => {
 
     expect(useFetchPostMock).toHaveBeenCalledWith('learning-go');
     expect(screen.getByRole('status')).toHaveTextContent('Loading…');
+  });
+
+  it('shows the post category', () => {
+    useFetchPostMock.mockReturnValue({ post, loading: false, notFound: false, error: null });
+
+    renderPost();
+
+    expect(screen.getByText('Bread')).toBeInTheDocument();
   });
 
   it('renders the title, date, tags, body and a link back to the list', () => {
