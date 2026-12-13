@@ -1,0 +1,26 @@
+.ownerDrafts {
+  margin: 0 0 2.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px dashed rgba(var(--accent-color-rgb), 0.5);
+  border-radius: 12px;
+}
+
+.ownerDraftsHeading {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+.ownerDraftsItems {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ownerDraftsTitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}

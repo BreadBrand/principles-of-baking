@@ -6,6 +6,15 @@ import { type PostSummary } from '../../types/post';
 const useFetchPostsMock = vi.hoisted(() => vi.fn());
 vi.mock('../../Hooks/useFetchPosts', () => ({ default: useFetchPostsMock }));
 
+const useIsOwnerMock = vi.hoisted(() => vi.fn());
+vi.mock('../../Hooks/useIsOwner', () => ({ useIsOwner: useIsOwnerMock }));
+vi.mock('../OwnerDrafts/ownerDrafts', () => ({
+  default: () => <div data-testid="owner-drafts" />,
+}));
+vi.mock('../PostOwnerActions/postOwnerActions', () => ({
+  default: ({ id }: { id: string }) => <span data-testid={`actions-${id}`} />,
+}));
+
 import BlogList from './blogList';
 
 const basePost: PostSummary = {
@@ -41,11 +50,43 @@ const renderList = (entry = '/blog') =>
   );
 
 const withPosts = (posts: PostSummary[]) =>
-  useFetchPostsMock.mockReturnValue({ posts, loading: false, error: null });
+  useFetchPostsMock.mockReturnValue({ posts, loading: false, error: null, reload: vi.fn() });
 
 describe('BlogList', () => {
+  beforeEach(() => useIsOwnerMock.mockReturnValue(false));
+
+  it('shows no owner controls to a visitor', () => {
+    withPosts([basePost]);
+
+    renderList();
+
+    expect(screen.queryByRole('link', { name: 'New post' })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('owner-drafts')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('actions-p1')).not.toBeInTheDocument();
+  });
+
+  it('shows the owner a New post link, the drafts section and actions on each post', () => {
+    useIsOwnerMock.mockReturnValue(true);
+    withPosts([basePost]);
+
+    renderList();
+
+    expect(screen.getByRole('link', { name: 'New post' })).toHaveAttribute('href', '/blog/new');
+    expect(screen.getByTestId('owner-drafts')).toBeInTheDocument();
+    expect(screen.getByTestId('actions-p1')).toBeInTheDocument();
+  });
+
+  it('shows the owner the New post link even when there are no posts yet', () => {
+    useIsOwnerMock.mockReturnValue(true);
+    withPosts([]);
+
+    renderList();
+
+    expect(screen.getByRole('link', { name: 'New post' })).toBeInTheDocument();
+  });
+
   it('shows a loading status while the posts load', () => {
-    useFetchPostsMock.mockReturnValue({ posts: [], loading: true, error: null });
+    useFetchPostsMock.mockReturnValue({ posts: [], loading: true, error: null, reload: vi.fn() });
 
     renderList();
 
@@ -76,7 +117,7 @@ describe('BlogList', () => {
   });
 
   it('shows an error message when loading fails', () => {
-    useFetchPostsMock.mockReturnValue({ posts: [], loading: false, error: 'Request failed: 500' });
+    useFetchPostsMock.mockReturnValue({ posts: [], loading: false, error: 'Request failed: 500', reload: vi.fn() });
 
     renderList();
 
