@@ -51,6 +51,9 @@ const Header = ({ openLogin }: HeaderProps) => {
             <Link to="/tab" aria-current={currentIf("tab")}>
               <FormattedMessage id="header.recipes" defaultMessage="Recipes and more" />
             </Link>
+            <Link to="/blog" aria-current={currentIf("blog")}>
+              <FormattedMessage id="header.blog" defaultMessage="Blog" />
+            </Link>
             <Link to="/about-me" aria-current={currentIf("about")}>
               <FormattedMessage id="header.about" defaultMessage="About me" />
             </Link>

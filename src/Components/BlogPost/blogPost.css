@@ -1,0 +1,23 @@
+.blogPostContainer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 125px 1.5rem 4rem;
+  color: var(--text-color);
+}
+
+.blogPostBack {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--link-color);
+}
+
+.blogPostTitle {
+  margin: 0 0 0.75rem;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.blogPostBody {
+  margin-top: 2rem;
+}
