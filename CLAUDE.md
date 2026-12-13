@@ -46,12 +46,12 @@ Everything goes through a REST API proxied at `/api/*`. `firebase.ts` only calls
 | POST | `/api/recipes/parse` | Bearer token (owner UIDs only) | body: `{text: string}` → returns `RecipeDTO` |
 | GET | `/api/recipes/{id}` | none | Works. Not called by the frontend: recipe detail views and shared links (`/tab/recipes/:id`) read from the already-fetched `RecipeContext` list instead of fetching by id. |
 | DELETE | `/api/recipes/{id}` | Bearer token | Works; the backend checks ownership. No delete UI exists yet. |
-| GET | `/api/posts` | none | Published posts, newest first, without `body`. |
+| GET | `/api/posts` | none | Published posts, newest first, without `body`. Optional `?category=bread\|tech`; the reader filters on the client and the backend filter is available. |
 | GET | `/api/posts/{slug}` | none | One published post in full; drafts and unknown slugs return 404. |
-| GET | `/api/posts/drafts` | Bearer token (owner UIDs only) | Drafts with bodies. Not called by the frontend yet. |
-| POST | `/api/posts` | Bearer token (owner UIDs only) | body: `{title, summary, body, tags, status}` → returns the created post (201). Not called by the frontend yet. |
-| PUT | `/api/posts/{id}` | Bearer token | Edit, publish or unpublish; the backend checks ownership. Not called by the frontend yet. |
-| DELETE | `/api/posts/{id}` | Bearer token | The backend checks ownership. Not called by the frontend yet. |
+| GET | `/api/posts/drafts` | Bearer token (owner UIDs only) | The caller's drafts with bodies. Called by `useFetchDrafts` and `useEditablePost`. |
+| POST | `/api/posts` | Bearer token (owner UIDs only) | body: `{title, summary, body, tags, category, status}` (`category` is `bread` or `tech`, required) → returns the created post (201). Called by `useCreatePost`. |
+| PUT | `/api/posts/{id}` | Bearer token | Edit, publish or unpublish; the backend checks ownership. Called by `useUpdatePost`. |
+| DELETE | `/api/posts/{id}` | Bearer token | The backend checks ownership. Called by `useDeletePost`. |
 
 Recipes have no update endpoint (no PUT/PATCH), so editing a recipe needs the backend built first; posts do have one (`PUT /api/posts/{id}`).
 
@@ -78,7 +78,7 @@ No Redux/Zustand — plain React Context:
 - `DrawerContext` — mobile side-drawer open state *and* the active main-tab id (`activeTab`) and selected recipe id. Tab state lives here (not in `Tab`'s own state) so the mobile drawer can drive tab switching from outside the tab bar.
 
 ### Routing
-`react-router` with routes for `/` (landing), `/tab` and `/tab/recipes/:id` (the main app; the second is a shareable link to one recipe — recipe explorer, scaler, dough-temp calculator, scheduler, add/parse recipe, gated by tab id inside `Tab`), `/learn` + `/learning/step/:step` (onboarding), `/blog` and `/blog/:slug` (published posts, read-only for now), `/about-me`. Owner-only tools (scheduler, add recipe) are conditionally rendered based on `useIsOwner()`, not route-guarded.
+`react-router` with routes for `/` (landing), `/tab` and `/tab/recipes/:id` (the main app; the second is a shareable link to one recipe — recipe explorer, scaler, dough-temp calculator, scheduler, add/parse recipe, gated by tab id inside `Tab`), `/learn` + `/learning/step/:step` (onboarding), `/blog`, `/blog/:slug` (published posts) and the owner-only editor routes `/blog/new` and `/blog/:id/edit`, gated by `OwnerRoute`, `/about-me`. Owner-only tools (scheduler, add recipe) are conditionally rendered based on `useIsOwner()`, not route-guarded.
 
 ## Recurring patterns
 

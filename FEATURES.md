@@ -32,8 +32,8 @@ Status: **shipped** works end to end, **partial** works but has a known gap, **s
 
 | Feature | Status | Entry points | Notes |
 |---|---|---|---|
-| Read posts | partial | `BlogList`, `BlogPost`, `PostMeta`, `Hooks/useFetchPosts.ts`, `Hooks/useFetchPost.ts`, `MarkdownBody` | Routes `/blog` and `/blog/:slug`. Reading only: posts are created through the API until the editor ships. Markdown renders without raw HTML; the renderer is lazily loaded. |
-| Write, edit and publish posts | not built | none | Backend endpoints exist (`POST`/`PUT`/`DELETE /api/posts`, `GET /api/posts/drafts`); the owner editor is stage 2. |
+| Read posts | shipped | `BlogList`, `BlogPost`, `PostMeta`, `CategoryChips`, `Hooks/useFetchPosts.ts`, `Hooks/useFetchPost.ts`, `MarkdownBody` | Routes `/blog` and `/blog/:slug`. Filter chips (All, Bread, Tech) write `?category=` to the URL; an unknown value shows All. Markdown renders without raw HTML; the renderer is lazily loaded. |
+| Write, edit and publish posts | shipped | `PostEditor`, `OwnerRoute`, `OwnerDrafts`, `PostOwnerActions`, `Hooks/useCreatePost.ts`, `useUpdatePost.ts`, `useDeletePost.ts`, `useFetchDrafts.ts`, `useEditablePost.ts` | Owner only: routes `/blog/new` and `/blog/:id/edit`, drafts section and edit and delete buttons on `/blog`. Category is required. Autosaves to `localStorage` (`Utility/postDraftStorage.ts`) and offers to restore. Gating hides the UI only; the backend enforces ownership. |
 | Per-post link previews | not built | none | Stage 3. Shared post links show the generic site card until then. |
 
 ## Access and accounts
