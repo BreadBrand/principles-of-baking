@@ -105,7 +105,7 @@ describe('PostEditor', () => {
       expect(screen.getByRole('button', { name: 'Publish' })).toBeEnabled();
     });
 
-    it('saves a draft and moves to the edit page', async () => {
+    it('saves a draft and returns to the blog list', async () => {
       createPostMock.mockResolvedValue({ ok: true, data: { ...draftPost, id: 'new-id' } });
       renderEditor(null);
       fill('Title', 'Hello');
@@ -122,7 +122,7 @@ describe('PostEditor', () => {
         category: 'bread',
         status: 'draft',
       });
-      await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent(/^\/blog\/new-id\/edit$/));
+      await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/blog'));
       expect(addToast).toHaveBeenCalledWith('Draft saved', 'success');
     });
 
@@ -197,7 +197,7 @@ describe('PostEditor', () => {
       expect(screen.queryByRole('button', { name: 'Unpublish' })).not.toBeInTheDocument();
     });
 
-    it('updates by id when saving the draft', async () => {
+    it('updates by id when saving the draft and returns to the blog list', async () => {
       updatePostMock.mockResolvedValue({ ok: true, data: { ...draftPost, title: 'Renamed' } });
       renderEditor(draftPost);
       fill('Title', 'Renamed');
@@ -209,7 +209,7 @@ describe('PostEditor', () => {
         expect.objectContaining({ title: 'Renamed', status: 'draft' }),
       );
       await waitFor(() => expect(addToast).toHaveBeenCalledWith('Draft saved', 'success'));
-      expect(screen.getByTestId('path')).toHaveTextContent('/blog/editor');
+      expect(screen.getByTestId('path').textContent).toBe('/blog');
     });
 
     it('publishes and moves to the post page', async () => {
@@ -324,7 +324,7 @@ describe('PostEditor', () => {
         pending.resolve({ ok: true, data: { ...draftPost, id: 'new-id' } });
       });
 
-      await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/blog/new-id/edit'));
+      await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/blog'));
       expect(readStoredDraft('new-id')?.values.title).toBe('Hello again');
       expect(readStoredDraft(null)).toBeNull();
     });

@@ -61,6 +61,7 @@
   "editor.delete.yes": "Yes, delete",
   "editor.heading.edit": "Edit post",
   "editor.heading.new": "New post",
+  "editor.hint.markdown": "Markdown: start a line with # and a space for a heading (## for a subheading). Use **bold**, *italic*, [text](url) for links and ``` fences for code.",
   "editor.label.body": "Post (Markdown)",
   "editor.label.category": "Category",
   "editor.label.summary": "Summary",

@@ -149,3 +149,18 @@
     display: block;
   }
 }
+
+select.postEditorInput {
+  color-scheme: dark;
+}
+
+select.postEditorInput option {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.postEditorHint {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}

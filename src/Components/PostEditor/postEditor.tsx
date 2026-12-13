@@ -92,10 +92,10 @@ const PostEditor = ({ post }: PostEditorProps) => {
       return;
     }
 
-    if (saved === null) {
-      if (!unchangedSinceSubmit) writeStoredDraft(next.id, latestValues.current);
+    if (status === 'draft' && !isPublished) {
+      if (saved === null && !unchangedSinceSubmit) writeStoredDraft(next.id, latestValues.current);
       addToast(intl.formatMessage({ id: 'editor.toast.draftSaved', defaultMessage: 'Draft saved' }), 'success');
-      navigate(`/blog/${next.id}/edit`, { replace: true });
+      navigate('/blog');
       return;
     }
 
@@ -105,11 +105,9 @@ const PostEditor = ({ post }: PostEditorProps) => {
     if (unchangedSinceSubmit) setValues(nextValues);
 
     const message =
-      status === 'draft' && isPublished
+      status === 'draft'
         ? intl.formatMessage({ id: 'editor.toast.unpublished', defaultMessage: 'Post unpublished' })
-        : isPublished
-          ? intl.formatMessage({ id: 'editor.toast.saved', defaultMessage: 'Changes saved' })
-          : intl.formatMessage({ id: 'editor.toast.draftSaved', defaultMessage: 'Draft saved' });
+        : intl.formatMessage({ id: 'editor.toast.saved', defaultMessage: 'Changes saved' });
     addToast(message, 'success');
   };
 
@@ -242,8 +240,15 @@ const PostEditor = ({ post }: PostEditorProps) => {
           <label className="postEditorField" htmlFor="postEditorBody">
             <FormattedMessage id="editor.label.body" defaultMessage="Post (Markdown)" />
           </label>
+          <p id="postEditorBodyHint" className="postEditorHint">
+            <FormattedMessage
+              id="editor.hint.markdown"
+              defaultMessage="Markdown: start a line with # and a space for a heading (## for a subheading). Use **bold**, *italic*, [text](url) for links and ``` fences for code."
+            />
+          </p>
           <textarea
             id="postEditorBody"
+            aria-describedby="postEditorBodyHint"
             className="postEditorInput postEditorBody"
             rows={18}
             value={values.body}
