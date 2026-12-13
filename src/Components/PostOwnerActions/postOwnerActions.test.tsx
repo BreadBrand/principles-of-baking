@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { ToastContext } from '../../Context/ToastContext';
 import { renderWithIntl as render } from '../../test/renderWithIntl';
+import { readStoredDraft, writeStoredDraft } from '../../Utility/postDraftStorage';
 
 const deletePostMock = vi.hoisted(() => vi.fn());
 vi.mock('../../Hooks/useDeletePost', () => ({
@@ -27,11 +28,14 @@ const confirmDelete = () => {
   fireEvent.click(screen.getByRole('button', { name: 'Yes, delete' }));
 };
 
+const storedValues = { title: 'Unsaved', summary: '', category: 'bread' as const, tagsText: '', body: '' };
+
 describe('PostOwnerActions', () => {
   beforeEach(() => {
     addToast.mockReset();
     onDeleted.mockReset();
     deletePostMock.mockReset();
+    localStorage.clear();
   });
 
   it('links to the editor for the post', () => {
@@ -59,5 +63,27 @@ describe('PostOwnerActions', () => {
 
     await waitFor(() => expect(addToast).toHaveBeenCalledWith('Request failed: 500', 'error'));
     expect(onDeleted).not.toHaveBeenCalled();
+  });
+
+  it('clears the autosaved copy after a successful delete', async () => {
+    writeStoredDraft('p1', storedValues);
+    deletePostMock.mockResolvedValue({ ok: true, data: null });
+    renderActions();
+
+    confirmDelete();
+
+    await waitFor(() => expect(onDeleted).toHaveBeenCalled());
+    expect(readStoredDraft('p1')).toBeNull();
+  });
+
+  it('keeps the autosaved copy when deleting fails', async () => {
+    writeStoredDraft('p1', storedValues);
+    deletePostMock.mockResolvedValue({ ok: false, error: 'Request failed: 500' });
+    renderActions();
+
+    confirmDelete();
+
+    await waitFor(() => expect(addToast).toHaveBeenCalledWith('Request failed: 500', 'error'));
+    expect(readStoredDraft('p1')).not.toBeNull();
   });
 });

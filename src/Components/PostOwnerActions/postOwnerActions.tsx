@@ -2,6 +2,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { Link } from 'react-router';
 import { useToastContext } from '../../Context/ToastContext';
 import useDeletePost from '../../Hooks/useDeletePost';
+import { clearStoredDraft } from '../../Utility/postDraftStorage';
 import ConfirmDeleteButton from '../ConfirmDeleteButton/confirmDeleteButton';
 import './postOwnerActions.css';
 
@@ -21,6 +22,7 @@ const PostOwnerActions = ({ id, onDeleted }: PostOwnerActionsProps) => {
       addToast(result.error, 'error');
       return;
     }
+    clearStoredDraft(id);
     addToast(intl.formatMessage({ id: 'editor.toast.deleted', defaultMessage: 'Post deleted' }), 'success');
     onDeleted();
   };

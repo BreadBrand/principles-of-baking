@@ -57,5 +57,6 @@ describe('EditPostPage', () => {
     renderPage();
 
     expect(screen.queryByTestId('editor')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: "This page didn't rise" })).toBeInTheDocument();
   });
 });

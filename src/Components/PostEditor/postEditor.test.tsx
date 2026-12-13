@@ -122,7 +122,7 @@ describe('PostEditor', () => {
         category: 'bread',
         status: 'draft',
       });
-      await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent('/blog/new-id/edit'));
+      await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent(/^\/blog\/new-id\/edit$/));
       expect(addToast).toHaveBeenCalledWith('Draft saved', 'success');
     });
 
@@ -137,7 +137,7 @@ describe('PostEditor', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Publish' }));
 
       expect(createPostMock).toHaveBeenCalledWith(expect.objectContaining({ status: 'published', category: 'tech' }));
-      await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent('/blog/hello'));
+      await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/blog/hello'));
       expect(addToast).toHaveBeenCalledWith('Post published', 'success');
     });
 
@@ -219,7 +219,7 @@ describe('PostEditor', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Publish' }));
 
       expect(updatePostMock).toHaveBeenCalledWith('p1', expect.objectContaining({ status: 'published' }));
-      await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent('/blog/my-draft'));
+      await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent(/^\/blog\/my-draft$/));
     });
 
     it('deletes after confirmation and returns to the blog', async () => {
@@ -231,7 +231,7 @@ describe('PostEditor', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Yes, delete' }));
 
       expect(deletePostMock).toHaveBeenCalledWith('p1');
-      await waitFor(() => expect(screen.getByTestId('path')).toHaveTextContent('/blog'));
+      await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/blog'));
       await waitFor(() => expect(addToast).toHaveBeenCalledWith('Post deleted', 'success'));
     });
 
@@ -281,6 +281,55 @@ describe('PostEditor', () => {
     });
   });
 
+  describe('typing while a save is in flight', () => {
+    const deferred = <Value,>() => {
+      let resolve!: (value: Value) => void;
+      const promise = new Promise<Value>((done) => {
+        resolve = done;
+      });
+      return { promise, resolve };
+    };
+
+    it('keeps newer text and the unsaved-changes guard after saving an existing post', async () => {
+      const pending = deferred<{ ok: true; data: Post }>();
+      updatePostMock.mockReturnValue(pending.promise);
+      renderEditor(draftPost);
+      fill('Title', 'First');
+      writeStoredDraft('p1', { title: 'First', summary: '', category: 'tech', tagsText: '', body: '' });
+
+      fireEvent.click(screen.getByRole('button', { name: 'Save draft' }));
+      fill('Title', 'First and more');
+      await act(async () => {
+        pending.resolve({ ok: true, data: { ...draftPost, title: 'First' } });
+      });
+
+      await waitFor(() => expect(addToast).toHaveBeenCalledWith('Draft saved', 'success'));
+      expect(screen.getByLabelText('Title')).toHaveValue('First and more');
+      const leaving = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(leaving);
+      expect(leaving.defaultPrevented).toBe(true);
+      expect(readStoredDraft('p1')).not.toBeNull();
+    });
+
+    it('stores newer text under the new id after creating a post', async () => {
+      const pending = deferred<{ ok: true; data: Post }>();
+      createPostMock.mockReturnValue(pending.promise);
+      renderEditor(null);
+      fill('Title', 'Hello');
+      fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'bread' } });
+
+      fireEvent.click(screen.getByRole('button', { name: 'Save draft' }));
+      fill('Title', 'Hello again');
+      await act(async () => {
+        pending.resolve({ ok: true, data: { ...draftPost, id: 'new-id' } });
+      });
+
+      await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/blog/new-id/edit'));
+      expect(readStoredDraft('new-id')?.values.title).toBe('Hello again');
+      expect(readStoredDraft(null)).toBeNull();
+    });
+  });
+
   describe('autosave', () => {
     beforeEach(() => {
       vi.useFakeTimers();
@@ -288,6 +337,7 @@ describe('PostEditor', () => {
 
     afterEach(() => {
       vi.useRealTimers();
+      vi.restoreAllMocks();
     });
 
     it('stores the form shortly after typing and not before', () => {
@@ -369,7 +419,6 @@ describe('PostEditor', () => {
       });
 
       expect(screen.getByLabelText('Title')).toHaveValue('Hello');
-      vi.restoreAllMocks();
     });
   });
 

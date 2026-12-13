@@ -16,7 +16,7 @@ const PostMeta = ({ publishedAt, category, tags }: PostMetaProps) => (
         <FormattedDate value={publishedAt} year="numeric" month="long" day="numeric" />
       </time>
     )}
-    {category in categoryMessages && (
+    {Object.prototype.hasOwnProperty.call(categoryMessages, category) && (
       <span className="postMetaCategory">
         <FormattedMessage {...categoryMessages[category]} />
       </span>

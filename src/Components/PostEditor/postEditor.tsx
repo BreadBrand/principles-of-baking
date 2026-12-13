@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useNavigate } from 'react-router';
 import { useToastContext } from '../../Context/ToastContext';
@@ -8,7 +8,7 @@ import useDraftAutosave from '../../Hooks/useDraftAutosave';
 import useUpdatePost from '../../Hooks/useUpdatePost';
 import { type Post, type PostStatus } from '../../types/post';
 import { POST_CATEGORIES } from '../../Utility/postCategory';
-import { clearStoredDraft, readStoredDraft, shouldOfferRestore, type StoredDraft } from '../../Utility/postDraftStorage';
+import { clearStoredDraft, readStoredDraft, shouldOfferRestore, writeStoredDraft, type StoredDraft } from '../../Utility/postDraftStorage';
 import {
   canPublish,
   canSaveDraft,
@@ -47,6 +47,11 @@ const PostEditor = ({ post }: PostEditorProps) => {
     return shouldOfferRestore(stored, post?.updatedAt ?? null, baseline) ? stored : null;
   });
 
+  const latestValues = useRef(values);
+  useEffect(() => {
+    latestValues.current = values;
+  });
+
   const busy = creating || updating || deleting;
   const dirty = !sameValues(values, baseline);
   const isPublished = saved?.status === 'published';
@@ -67,7 +72,8 @@ const PostEditor = ({ post }: PostEditorProps) => {
   };
 
   const persist = async (status: PostStatus) => {
-    const input = toPostInput(values, status);
+    const submitted = values;
+    const input = toPostInput(submitted, status);
     if (!input) return;
 
     const result = saved ? await updatePost(saved.id, input) : await createPost(input);
@@ -77,7 +83,8 @@ const PostEditor = ({ post }: PostEditorProps) => {
     }
 
     const next = result.data;
-    clearStoredDraft(storageKey);
+    const unchangedSinceSubmit = sameValues(latestValues.current, submitted);
+    if (saved === null || unchangedSinceSubmit) clearStoredDraft(storageKey);
 
     if (status === 'published' && !isPublished) {
       addToast(intl.formatMessage({ id: 'editor.toast.published', defaultMessage: 'Post published' }), 'success');
@@ -86,6 +93,7 @@ const PostEditor = ({ post }: PostEditorProps) => {
     }
 
     if (saved === null) {
+      if (!unchangedSinceSubmit) writeStoredDraft(next.id, latestValues.current);
       addToast(intl.formatMessage({ id: 'editor.toast.draftSaved', defaultMessage: 'Draft saved' }), 'success');
       navigate(`/blog/${next.id}/edit`, { replace: true });
       return;
@@ -94,7 +102,7 @@ const PostEditor = ({ post }: PostEditorProps) => {
     const nextValues = valuesFromPost(next);
     setSaved(next);
     setBaseline(nextValues);
-    setValues(nextValues);
+    if (unchangedSinceSubmit) setValues(nextValues);
 
     const message =
       status === 'draft' && isPublished

@@ -29,7 +29,7 @@ describe('OwnerRoute', () => {
     renderRoute();
 
     expect(screen.getByRole('status')).toHaveTextContent('Loading…');
-    expect(screen.queryByText('secret editor')).not.toBeInTheDocument();
+    expect(screen.queryByText(secretEditor)).not.toBeInTheDocument();
   });
 
   it('shows the not-found page to a signed-out visitor', () => {
@@ -38,8 +38,9 @@ describe('OwnerRoute', () => {
 
     renderRoute();
 
-    expect(screen.queryByText('secret editor')).not.toBeInTheDocument();
+    expect(screen.queryByText(secretEditor)).not.toBeInTheDocument();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: "This page didn't rise" })).toBeInTheDocument();
   });
 
   it('shows the not-found page to a signed-in non-owner', () => {
@@ -48,7 +49,8 @@ describe('OwnerRoute', () => {
 
     renderRoute();
 
-    expect(screen.queryByText('secret editor')).not.toBeInTheDocument();
+    expect(screen.queryByText(secretEditor)).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: "This page didn't rise" })).toBeInTheDocument();
   });
 
   it('shows the children to the owner', () => {
@@ -57,6 +59,6 @@ describe('OwnerRoute', () => {
 
     renderRoute();
 
-    expect(screen.getByText('secret editor')).toBeInTheDocument();
+    expect(screen.getByText(secretEditor)).toBeInTheDocument();
   });
 });
