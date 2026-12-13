@@ -5,6 +5,7 @@ const useFetchPosts = () => {
   const [posts, setPosts] = useState<PostSummary[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [reloadCount, setReloadCount] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -26,9 +27,15 @@ const useFetchPosts = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadCount]);
 
-  return { posts, loading, error };
+  const reload = () => {
+    setLoading(true);
+    setError(null);
+    setReloadCount((count) => count + 1);
+  };
+
+  return { posts, loading, error, reload };
 };
 
 export default useFetchPosts;
