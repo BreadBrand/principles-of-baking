@@ -18,6 +18,7 @@ const post: Post = {
   summary: 'Notes on learning Go.',
   body: 'Hello **world**',
   tags: ['go'],
+  category: 'tech',
   status: 'published',
   createdAt: '2026-03-04T12:00:00Z',
   updatedAt: '2026-03-04T12:00:00Z',

@@ -14,6 +14,7 @@ const post: PostSummary = {
   title: 'Learning Go',
   summary: 'Notes on learning Go.',
   tags: ['go', 'backend'],
+  category: 'tech',
   status: 'published',
   publishedAt: '2026-03-04T12:00:00Z',
   updatedAt: '2026-03-04T12:00:00Z',
