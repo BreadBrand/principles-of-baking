@@ -55,6 +55,8 @@ Everything goes through a REST API proxied at `/api/*`. `firebase.ts` only calls
 
 Recipes have no update endpoint (no PUT/PATCH), so editing a recipe needs the backend built first; posts do have one (`PUT /api/posts/{id}`).
 
+The backend also serves `GET /api/preview/blog` and `GET /api/preview/blog/{slug}` (metadata HTML for link-preview bots, routed by Caddy) and `GET /sitemap.xml`. The frontend never calls them.
+
 ### Auth
 `AuthContext` wraps Firebase's `onAuthStateChanged`; `user` is `undefined` (loading) → `null` (logged out) → `User` (logged in). Endpoints that mutate data require the Firebase ID token; `GET /api/recipes` does not.
 
@@ -84,6 +86,7 @@ No Redux/Zustand — plain React Context:
 
 - **Hook return shape**: data-fetching/action hooks return a plain object of `{ ...state, loading, error, ...actionFns }` — never a class, never a reducer. `error` is always `string | null`, set in a `catch`, cleared in a `finally`-adjacent `setLoading(false)`. Follow this shape for new hooks rather than introducing `useReducer` or a different error type.
 - **Auth token retrieval**: authenticated calls use `getAuthToken(auth.currentUser, 'message')` and `buildApiUrl(path)` from `Utility/apiClient.ts` (see `UseCreateRecipe.ts`, `useParseRecipe.ts`). Use them for new authenticated calls instead of repeating the token snippet. For posts, `authorizedRequest(method, path, body?)` from `Utility/postApi.ts` attaches the Bearer token and throws the backend's `message`; new authenticated calls should prefer it.
+- **Page titles**: every page calls `usePageTitle(title | null)` from `Hooks/usePageTitle.ts`; reuse the page heading's existing message id so translations come for free. The hook restores the default title on unmount.
 - **Styling**: one plain `.css` file per component, imported directly (e.g. `import "./tab.css"`) — no CSS modules, no styled-components, no Tailwind. Class names are global, so avoid overly generic ones.
 - **Test focus**: most test files exercise pure logic in `Utility/` and `Hooks/` (no rendering) — `scaleRecipe`, `parseFraction`, `formatIngredientDisplay`, `useConvertYeast`, `useRecipeFilter`, `recipeCache` and similar. A handful render components or providers (`aboutMe`, `languageSelect`, `recipePreviewModal`, `DrawerProvider`, `I18nProvider`). The convention here is to unit-test domain/formatting logic thoroughly; component rendering tests are the exception, not the norm — new domain logic should get this kind of test, new components generally haven't.
 - **Context guard inconsistency**: `useDrawer()` throws if called outside its provider; `useAuth()` doesn't (it silently returns `{ user: undefined }`). Don't assume one behavior applies to both — check the specific context's hook before relying on it throwing.
