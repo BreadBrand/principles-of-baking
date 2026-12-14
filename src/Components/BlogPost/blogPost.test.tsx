@@ -81,3 +81,34 @@ describe('BlogPost', () => {
     expect(screen.getByRole('alert')).toHaveTextContent("The posts couldn't be loaded. Please try again later.");
   });
 });
+
+describe('BlogPost page title', () => {
+  beforeEach(() => {
+    document.title = 'The Bread Machine';
+  });
+
+  it('uses the post title once the post has loaded', () => {
+    useFetchPostMock.mockReturnValue({ post, loading: false, notFound: false, error: null });
+
+    renderPost();
+
+    expect(document.title).toBe('Learning Go · The Bread Machine');
+  });
+
+  it('keeps the default title while the post is loading', () => {
+    useFetchPostMock.mockReturnValue({ post: null, loading: true, notFound: false, error: null });
+
+    renderPost();
+
+    expect(document.title).toBe('The Bread Machine');
+  });
+
+  it('restores the default title when the page unmounts', () => {
+    useFetchPostMock.mockReturnValue({ post, loading: false, notFound: false, error: null });
+
+    const { unmount } = renderPost();
+    unmount();
+
+    expect(document.title).toBe('The Bread Machine');
+  });
+});

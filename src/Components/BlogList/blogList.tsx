@@ -1,7 +1,8 @@
 import { Link, useSearchParams } from 'react-router';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import useFetchPosts from '../../Hooks/useFetchPosts';
 import { useIsOwner } from '../../Hooks/useIsOwner';
+import usePageTitle from '../../Hooks/usePageTitle';
 import { type PostCategory } from '../../types/post';
 import { filterPostsByCategory, parseCategoryFilter } from '../../Utility/postCategory';
 import Button from '../Button/button';
@@ -12,6 +13,8 @@ import PostOwnerActions from '../PostOwnerActions/postOwnerActions';
 import './blogList.css';
 
 const BlogList = () => {
+  const intl = useIntl();
+  usePageTitle(intl.formatMessage({ id: 'blog.title', defaultMessage: 'Blog' }));
   const { posts, loading, error, reload } = useFetchPosts();
   const isOwner = useIsOwner();
   const [searchParams, setSearchParams] = useSearchParams();

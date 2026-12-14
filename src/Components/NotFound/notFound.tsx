@@ -1,10 +1,13 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
+import usePageTitle from '../../Hooks/usePageTitle';
 import Button from '../Button/button';
 import './notFound.css';
 
 const NotFound = () => {
+  const intl = useIntl();
+  usePageTitle(intl.formatMessage({ id: 'notFound.title', defaultMessage: "This page didn't rise" }));
   useEffect(() => {
     const meta = document.createElement('meta');
     meta.name = 'robots';

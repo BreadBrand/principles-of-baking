@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
+import usePageTitle from "../../Hooks/usePageTitle";
 import "./learningStep.css";
 import LearningFooter from "../LearningFooter/learningFooter";
 import LessonLayout from "../LessonLayout/lessonLayout";
@@ -19,10 +20,12 @@ const StepNotFound: React.FC = () => <div><FormattedMessage id="learningStep.not
 
 const LearningStep = () => {
   const { step } = useParams<{ step: string }>();
+  const intl = useIntl();
 
   const StepComponent = components[step ?? '1'] ?? StepNotFound;
 
   const lesson = parseInt(step ?? '1');
+  usePageTitle(intl.formatMessage({ id: 'pageTitle.learningStep', defaultMessage: 'Learning step {step}' }, { step: lesson }));
 
   return (
     <LessonLayout lesson={lesson}>

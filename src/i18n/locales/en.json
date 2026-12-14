@@ -158,6 +158,7 @@
   "notFound.text": "We couldn't find what you were looking for. The link may be mistyped or the page may have moved.",
   "notFound.title": "This page didn't rise",
   "offlineIndicator.offline": "Offline",
+  "pageTitle.learningStep": "Learning step {step}",
   "recipeDetailView.additionalTime": "Additional: {time}",
   "recipeDetailView.author": "By {author}",
   "recipeDetailView.cookTime": "Cook: {time}",

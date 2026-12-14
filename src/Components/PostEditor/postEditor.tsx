@@ -5,6 +5,7 @@ import { useToastContext } from '../../Context/ToastContext';
 import useCreatePost from '../../Hooks/useCreatePost';
 import useDeletePost from '../../Hooks/useDeletePost';
 import useDraftAutosave from '../../Hooks/useDraftAutosave';
+import usePageTitle from '../../Hooks/usePageTitle';
 import useUpdatePost from '../../Hooks/useUpdatePost';
 import { type Post, type PostStatus } from '../../types/post';
 import { POST_CATEGORIES } from '../../Utility/postCategory';
@@ -39,6 +40,11 @@ const PostEditor = ({ post }: PostEditorProps) => {
 
   const storageKey = post?.id ?? null;
   const [saved, setSaved] = useState<Post | null>(post);
+  usePageTitle(
+    saved
+      ? intl.formatMessage({ id: 'editor.heading.edit', defaultMessage: 'Edit post' })
+      : intl.formatMessage({ id: 'editor.heading.new', defaultMessage: 'New post' }),
+  );
   const [baseline, setBaseline] = useState<PostFormValues>(() => (post ? valuesFromPost(post) : emptyFormValues));
   const [values, setValues] = useState<PostFormValues>(baseline);
   const [view, setView] = useState<View>('write');

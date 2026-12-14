@@ -1,6 +1,7 @@
 import { FormattedMessage } from "react-intl";
 import "./aboutMe.css";
 import { PROPER_NOUNS } from "../../Constants/untranslated";
+import usePageTitle from "../../Hooks/usePageTitle";
 import SelfPortrait from "../../assets/SelfPortrait.jpg";
 import GitHubIcon from "../../assets/github-light.svg";
 import LinkedInIcon from "../../assets/linkedin.svg";
@@ -8,6 +9,7 @@ import { SOCIAL_LINKS } from "../../Constants/socialLinks";
 import Button from "../Button/button";
 
 const AboutMe = () => {
+  usePageTitle(PROPER_NOUNS.ownerName);
   return (
     <div className="aboutMeContainer">
 
