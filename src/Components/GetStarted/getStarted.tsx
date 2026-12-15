@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import usePageTitle from '../../Hooks/usePageTitle';
 import LessonLayout from '../LessonLayout/lessonLayout';
 import LearningFooter from '../LearningFooter/learningFooter';
 import UnitToggle from '../UnitToggle/UnitToggle';
@@ -13,6 +14,7 @@ const waveTag = (chunks: React.ReactNode[]) => <WaveText text={chunks.join("")} 
 
 const GetStarted = () => {
   const intl = useIntl();
+  usePageTitle(intl.formatMessage({ id: 'getStarted.title', defaultMessage: 'Your first loaf' }));
   const [unit, setUnit] = useState("cups");
   const toggleUnit = () => setUnit(previous => (previous === "g" ? "cups" : "g"));
 

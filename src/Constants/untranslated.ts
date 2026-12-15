@@ -9,6 +9,7 @@ export const SYMBOLS = {
 } as const;
 
 export const PROPER_NOUNS = {
+  siteName: "The Bread Machine",
   ownerName: "Brandon Bashein",
   github: "GitHub",
   linkedin: "LinkedIn",

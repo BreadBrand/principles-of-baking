@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { FormattedMessage } from 'react-intl';
 import useFetchPost from '../../Hooks/useFetchPost';
+import usePageTitle from '../../Hooks/usePageTitle';
 import LazyMarkdownBody from '../MarkdownBody/lazyMarkdownBody';
 import NotFound from '../NotFound/notFound';
 import PostMeta from '../PostMeta/postMeta';
@@ -9,6 +10,7 @@ import './blogPost.css';
 const BlogPost = () => {
   const { slug = '' } = useParams();
   const { post, loading, notFound, error } = useFetchPost(slug);
+  usePageTitle(post?.title ?? null);
 
   if (notFound) return <NotFound />;
 
