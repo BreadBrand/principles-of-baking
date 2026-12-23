@@ -79,18 +79,6 @@
   overflow-y: auto;
 }
 
-.drawerToggle {
-  display: none;
-}
-
-.drawerClose {
-  display: none;
-}
-
-.drawerOverlay {
-  display: none;
-}
-
 .desktopPrompt {
   display: block;
 }
@@ -105,25 +93,6 @@
 }
 
 @media screen and (max-width: 480px) {
-  .drawerToggle {
-    display: block;
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .drawerClose {
-    display: block;
-    align-self: flex-end;
-  }
-
-  .drawerOverlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 10;
-  }
-
   .exploreContainer {
     grid-template-columns: 1fr;
   }
