@@ -2,6 +2,18 @@ import { buildRecipeShareUrl, canUseWebShare, copyText, shareOrCopyLink, ShareEn
 
 const data = { url: "https://bread-machine.dev/tab/recipes/abc", title: "Ciabatta" };
 
+// makeEnv replaces document.execCommand; put the original back after each
+// test so the stub does not leak into other tests in this worker.
+const originalExecCommand = Object.getOwnPropertyDescriptor(document, "execCommand");
+
+afterEach(() => {
+  if (originalExecCommand) {
+    Object.defineProperty(document, "execCommand", originalExecCommand);
+  } else {
+    delete (document as { execCommand?: unknown }).execCommand;
+  }
+});
+
 function makeEnv(nav: ShareEnv["navigator"], execResult = true) {
   const execCommand = vi.fn(() => execResult);
   Object.defineProperty(document, "execCommand", { value: execCommand, configurable: true, writable: true });
@@ -84,6 +96,18 @@ describe("copyText", () => {
     await expect(copyText(data.url, env)).resolves.toBe(true);
     expect(execCommand).toHaveBeenCalledWith("copy");
     expect(document.querySelector("textarea")).toBeNull();
+  });
+
+  it("returns focus to the element that had it after the fallback copy", async () => {
+    const button = document.createElement("button");
+    document.body.appendChild(button);
+    button.focus();
+    const { env } = makeEnv({});
+
+    await copyText(data.url, env);
+
+    expect(document.activeElement).toBe(button);
+    button.remove();
   });
 
   it("falls back when the clipboard API rejects", async () => {

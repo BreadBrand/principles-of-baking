@@ -9,6 +9,9 @@ const useShareLink = (data: ShareData) => {
   const [status, setStatus] = useState<ShareLinkStatus>("idle");
   const [loading, setLoading] = useState(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The button stays enabled (to keep focus), so ignore taps while one runs:
+  // a second navigator.share call while the sheet is open rejects anyway.
+  const inFlight = useRef(false);
 
   const canShare = typeof navigator !== "undefined" && canUseWebShare(navigator, data);
 
@@ -17,6 +20,8 @@ const useShareLink = (data: ShareData) => {
   }, []);
 
   const share = useCallback(async (): Promise<ShareOutcome> => {
+    if (inFlight.current) return "cancelled";
+    inFlight.current = true;
     if (resetTimer.current) clearTimeout(resetTimer.current);
     setLoading(true);
     try {
@@ -29,6 +34,7 @@ const useShareLink = (data: ShareData) => {
       }
       return outcome;
     } finally {
+      inFlight.current = false;
       setLoading(false);
     }
   }, [data]);

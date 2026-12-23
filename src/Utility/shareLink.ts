@@ -36,6 +36,8 @@ export function copyWithSelection(text: string, doc: Document): boolean {
   field.setAttribute("readonly", "");
   // 16px stops iOS from zooming in on focus; off screen so nothing flashes.
   field.style.cssText = "position:fixed;top:0;left:-9999px;font-size:16px;opacity:0;";
+  // select() can move focus to the field; put it back on the button after.
+  const previousFocus = doc.activeElement as HTMLElement | null;
   doc.body.appendChild(field);
   try {
     field.select();
@@ -45,6 +47,7 @@ export function copyWithSelection(text: string, doc: Document): boolean {
     return false;
   } finally {
     field.remove();
+    previousFocus?.focus?.();
   }
 }
 

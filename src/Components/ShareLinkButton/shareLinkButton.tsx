@@ -42,7 +42,8 @@ const ShareLinkButton = ({ recipeId, title }: ShareLinkButtonProps) => {
         type="button"
         className={`shareLinkButton${status === "copied" ? " copied" : ""}`}
         onClick={handleClick}
-        disabled={loading}
+        // Not disabled: disabling the focused button would drop focus to <body>.
+        aria-disabled={loading}
       >
         <svg className="shareLinkIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d={ICON_PATHS[icon]} />
