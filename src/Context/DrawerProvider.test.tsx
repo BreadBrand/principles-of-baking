@@ -59,4 +59,15 @@ describe("DrawerProvider", () => {
 
     expect(result.current.isRecipeDrawerOpen).toBe(false);
   });
+
+  it("closes the recipe drawer when the active tab changes", () => {
+    const { result } = renderHook(() => useDrawer(), { wrapper });
+    act(() => result.current.openRecipeDrawer());
+    expect(result.current.isRecipeDrawerOpen).toBe(true);
+
+    act(() => result.current.setActiveTab("tab2"));
+
+    expect(result.current.activeTab).toBe("tab2");
+    expect(result.current.isRecipeDrawerOpen).toBe(false);
+  });
 });

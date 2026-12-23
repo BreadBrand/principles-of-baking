@@ -1,4 +1,4 @@
-import { useState, useEffect, ReactNode } from "react";
+import { useState, useEffect, useCallback, ReactNode } from "react";
 import { DrawerContext } from "./DrawerContext";
 import { MOBILE_MAX_WIDTH, NAV_COLLAPSE_MAX_WIDTH } from "../Constants/breakpoints";
 
@@ -37,8 +37,16 @@ export const DrawerProvider = ({ children }: {children: ReactNode }) => {
     setIsDrawerOpen(false);
     setIsRecipeDrawerOpen(true);
   }
-  const closeRecipeDrawer = () => setIsRecipeDrawerOpen(false);
+  // Stable so RecipeDrawer can close itself on unmount.
+  const closeRecipeDrawer = useCallback(() => setIsRecipeDrawerOpen(false), []);
   const toggleRecipeDrawer = () => setIsRecipeDrawerOpen(prev => !prev);
+
+  // The recipe drawer is portaled out of its tab, so a hidden tab no longer
+  // hides it: close it whenever the tab changes.
+  const changeTab = useCallback((tab: string) => {
+    setActiveTab(tab);
+    setIsRecipeDrawerOpen(false);
+  }, []);
 
   return (
     <DrawerContext.Provider value={{
@@ -53,7 +61,7 @@ export const DrawerProvider = ({ children }: {children: ReactNode }) => {
       selectedId,
       setSelectedId,
       activeTab,
-      setActiveTab
+      setActiveTab: changeTab
     }}>
       {children}
     </DrawerContext.Provider>

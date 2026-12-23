@@ -32,6 +32,11 @@ const RecipeDrawer = ({
     closeRecipeDrawer();
   };
 
+  // The open state lives in DrawerContext, which outlives this component:
+  // close the drawer when the explorer unmounts (e.g. navigating away from
+  // /tab), so it doesn't reappear, scroll-locked, on return.
+  useEffect(() => closeRecipeDrawer, [closeRecipeDrawer]);
+
   // Stop the page behind the open drawer from scrolling, including the scroll
   // that chains to it when the recipe list hits its top or bottom.
   useEffect(() => {
