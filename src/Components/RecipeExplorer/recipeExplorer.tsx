@@ -69,7 +69,7 @@ const RecipeExplorer = () => {
       </aside>
       <main className="recipeView">
         {selectedRecipe ? (
-          <RecipeDetailView key={selectedRecipe.id} recipe={selectedRecipe} />
+          <RecipeDetailView key={selectedRecipe.id} recipe={selectedRecipe} shareable />
         ) : isLoading ? (
           <div className="promptContainer">
             <p className="desktopPrompt"><FormattedMessage id="recipeExplorer.loading" defaultMessage="Loading recipe…" /></p>

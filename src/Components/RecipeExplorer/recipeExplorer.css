@@ -1,6 +1,9 @@
 .exploreContainer {
   width: 100%;
+  /* dvh, not vh: on phones 100vh includes the hidden browser bar, so the
+     empty recipe view overflowed and the page scrolled by that much. */
   height: calc(100vh - 260px);
+  height: calc(100dvh - 260px);
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -76,18 +79,6 @@
   overflow-y: auto;
 }
 
-.drawerToggle {
-  display: none;
-}
-
-.drawerClose {
-  display: none;
-}
-
-.drawerOverlay {
-  display: none;
-}
-
 .desktopPrompt {
   display: block;
 }
@@ -102,25 +93,6 @@
 }
 
 @media screen and (max-width: 480px) {
-  .drawerToggle {
-    display: block;
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .drawerClose {
-    display: block;
-    align-self: flex-end;
-  }
-
-  .drawerOverlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 10;
-  }
-
   .exploreContainer {
     grid-template-columns: 1fr;
   }

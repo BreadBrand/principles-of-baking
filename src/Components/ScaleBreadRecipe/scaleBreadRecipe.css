@@ -184,8 +184,11 @@
   }
 
   .scaleResultContainer .recipeDetailView h2 {
-    border-bottom-color: #ccc;
     color: #000;
+  }
+
+  .scaleResultContainer .recipeTitleRow {
+    border-bottom-color: #ccc;
   }
 
   .scaleResultContainer .recipeDetailView h5 {

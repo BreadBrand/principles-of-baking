@@ -8,9 +8,10 @@ Status: **shipped** works end to end, **partial** works but has a known gap, **s
 
 | Feature | Status | Entry points | Notes |
 |---|---|---|---|
-| Browse and search recipes | shipped | `RecipeExplorer`, `RecipeCard`, `RecipeDrawer`, `Hooks/useRecipeFilter.ts` | Search covers title, description, ingredients, instructions and tags. Mobile uses the drawer, desktop an inline panel. |
+| Browse and search recipes | shipped | `RecipeExplorer`, `RecipeCard`, `RecipeDrawer`, `Hooks/useRecipeFilter.ts` | Search covers title, description, ingredients, instructions and tags. Mobile uses the drawer, desktop an inline panel. The drawer is portaled to `<body>` because `#main-content` has a `view-transition-name` (a stacking context), which put it under the fixed header. It locks page scrolling while open. |
 | Recipe detail view | shipped | `RecipeDetailView`, `Utility/groupByPhase.ts`, `Utility/formatRecipeMeta.ts` | Unit toggle (g / cups) and yeast toggle live here. |
 | Shareable recipe link | shipped | `Hooks/useSyncRecipeUrl.ts`, route `/tab/recipes/:id` | Resolved from the already-fetched list in `RecipeContext`, not from `GET /api/recipes/{id}`. |
+| Share or copy a recipe link | shipped | `ShareLinkButton`, `Hooks/useShareLink.ts`, `Utility/shareLink.ts` | Button beside the recipe title (icon-only on phones, with a toast when copied), so the link can be sent from the installed app, which has no address bar. Opens the share sheet where `navigator.share` exists (phones, some desktop browsers), copies elsewhere, and shows a selectable link if copying fails (e.g. plain http). Shown in the recipe explorer only (`shareable` prop on `RecipeDetailView`), not on the scaler, whose recipe is a scaled copy. Pasted links show the generic site preview card; there are no per-recipe previews. |
 | Dry yeast to sourdough conversion | shipped | `YeastToggle`, `Hooks/useConvertYeast.ts`, `Utility/ingredientMatchers.ts` | Toggle only appears when the recipe has water and yeast or starter. Name matching is substring-based. |
 | Unit display (g, cups, tbsp, tsp) | shipped | `UnitToggle`, `Utility/formatIngredientDisplay.ts`, `Utility/constants.ts` | All displayed quantities go through this pipeline. |
 | Tag filter UI | not built | `Hooks/useRecipeFilter.ts` | Tags feed text search only. No filter-by-tag UI exists. |

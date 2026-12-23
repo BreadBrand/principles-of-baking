@@ -103,13 +103,13 @@ function App() {
         </ViewTransitionRouter>
         <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
         <IosInstallPrompt />
-        <div className="toastContainer">
-          {toasts.map((toast, idx) => (
+        <div className="toastContainer" aria-live="polite">
+          {toasts.map((toast) => (
             <Toast
-              key={idx}
+              key={toast.id}
               message={toast.message}
               type={toast.type}
-              onClose={() => removeToast(idx)}
+              onClose={() => removeToast(toast.id)}
             />
           ))}
         </div>

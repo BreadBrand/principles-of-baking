@@ -1,0 +1,105 @@
+.shareLinkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--text-color-rgb), 0.35);
+  background: rgba(var(--accent-secondary-color-rgb), 0.15);
+  color: var(--text-color);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.shareLinkButton:hover {
+  background: rgba(var(--accent-secondary-color-rgb), 0.3);
+}
+
+.shareLinkButton:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+.shareLinkButton:active {
+  transform: scale(0.97);
+}
+
+.shareLinkButton[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.shareLinkButton.copied {
+  border-color: rgba(var(--accent-color-rgb), 0.6);
+  color: var(--accent-color);
+}
+
+.shareLinkIcon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Wraps onto its own line under the title. */
+.shareLinkFallback {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  color: rgba(var(--text-color-rgb), 0.8);
+}
+
+.shareLinkFallback p {
+  margin-bottom: 6px;
+}
+
+.shareLinkFallbackInput {
+  width: 100%;
+  font-size: 16px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--text-color-rgb), 0.3);
+  background: rgba(var(--accent-secondary-color-rgb), 0.08);
+  color: var(--text-color);
+}
+
+/* Phones: a round icon button beside the title. The label stays as the
+   accessible name, just visually hidden. */
+@media (max-width: 480px) {
+  .shareLinkButton {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .shareLinkLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .shareLinkIcon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shareLinkButton {
+    transition: none;
+  }
+
+  .shareLinkButton:active {
+    transform: none;
+  }
+}
