@@ -1,5 +1,6 @@
 import { Ingredient, YeastType } from "../types/models";
 import { isFlour, isWater, isYeast, isStarter } from "../Utility/ingredientMatchers";
+import { createId } from "../Utility/createId";
 
 export type { YeastType };
 
@@ -43,7 +44,7 @@ const useConvertYeast = () => {
             return i;
           }),
         {
-          id: crypto.randomUUID(),
+          id: createId(),
           ingredientName: "sourdough starter",
           quantity: starterGrams,
           unit: "g",
@@ -93,7 +94,7 @@ const useConvertYeast = () => {
       return [
         ...restoredIngredients,
         {
-          id: crypto.randomUUID(),
+          id: createId(),
           ingredientName: "active dry yeast",
           quantity: yeastGrams,
           unit: "g",
