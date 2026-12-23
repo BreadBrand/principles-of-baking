@@ -8,10 +8,13 @@ import { isStarter, isWater, isYeast } from "../../Utility/ingredientMatchers";
 import { formatIngredientDisplay } from "../../Utility/formatIngredientDisplay";
 import { groupByPhase } from "../../Utility/groupByPhase";
 import { formatRecipeMeta } from "../../Utility/formatRecipeMeta";
+import ShareLinkButton from "../ShareLinkButton/shareLinkButton";
 import "./recipeDetailView.css";
 
 type RecipeDetailViewProps = {
   recipe: Recipe | null;
+  // Off in the scaler: its recipe is a scaled copy, and the link would open the original.
+  shareable?: boolean;
 };
 
 const VOLUME_UNITS = ["cups", "tbls", "tbsp", "tsp"];
@@ -26,7 +29,7 @@ function inferInitialUnit(recipe: Recipe | null): string {
   return isVolumeBased ? "cups" : "g";
 }
 
-const RecipeDetailView = ({ recipe }: RecipeDetailViewProps) => {
+const RecipeDetailView = ({ recipe, shareable = false }: RecipeDetailViewProps) => {
   const [unit, setUnit] = useState(() => inferInitialUnit(recipe));
   const [yeastType, setYeastType] = useState<YeastType>(() => recipe ? inferBaseYeastType(recipe) : "dry");
   const { convertYeast } = useConvertYeast();
@@ -64,7 +67,10 @@ const RecipeDetailView = ({ recipe }: RecipeDetailViewProps) => {
           </>
         )}
       </div>
-      <h2>{recipe.title}</h2>
+      <div className="recipeTitleRow">
+        <h2>{recipe.title}</h2>
+        {shareable && <ShareLinkButton recipeId={recipe.id} title={recipe.title} />}
+      </div>
       <h5>{recipe.description}</h5>
       {metaItems.length > 0 && (
         <ul className="recipeMeta" role="list">
