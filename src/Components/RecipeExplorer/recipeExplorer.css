@@ -1,6 +1,9 @@
 .exploreContainer {
   width: 100%;
+  /* dvh, not vh: on phones 100vh includes the hidden browser bar, so the
+     empty recipe view overflowed and the page scrolled by that much. */
   height: calc(100vh - 260px);
+  height: calc(100dvh - 260px);
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr 2fr;

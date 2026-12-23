@@ -8,7 +8,7 @@ Status: **shipped** works end to end, **partial** works but has a known gap, **s
 
 | Feature | Status | Entry points | Notes |
 |---|---|---|---|
-| Browse and search recipes | shipped | `RecipeExplorer`, `RecipeCard`, `RecipeDrawer`, `Hooks/useRecipeFilter.ts` | Search covers title, description, ingredients, instructions and tags. Mobile uses the drawer, desktop an inline panel. |
+| Browse and search recipes | shipped | `RecipeExplorer`, `RecipeCard`, `RecipeDrawer`, `Hooks/useRecipeFilter.ts` | Search covers title, description, ingredients, instructions and tags. Mobile uses the drawer, desktop an inline panel. The drawer is portaled to `<body>` because `#main-content` has a `view-transition-name` (a stacking context), which put it under the fixed header. It locks page scrolling while open. |
 | Recipe detail view | shipped | `RecipeDetailView`, `Utility/groupByPhase.ts`, `Utility/formatRecipeMeta.ts` | Unit toggle (g / cups) and yeast toggle live here. |
 | Shareable recipe link | shipped | `Hooks/useSyncRecipeUrl.ts`, route `/tab/recipes/:id` | Resolved from the already-fetched list in `RecipeContext`, not from `GET /api/recipes/{id}`. |
 | Dry yeast to sourdough conversion | shipped | `YeastToggle`, `Hooks/useConvertYeast.ts`, `Utility/ingredientMatchers.ts` | Toggle only appears when the recipe has water and yeast or starter. Name matching is substring-based. |
