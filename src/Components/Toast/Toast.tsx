@@ -29,8 +29,6 @@ const ToastIcon = ({ type }: { type: ToastType }) => {
 };
 
 export const Toast = ({ message, duration = 3000, onClose, type = "info" }: ToastProps) => {
-  // App passes a new onClose arrow on every render; reading it from a ref
-  // keeps those re-renders from restarting the dismiss timer.
   const onCloseRef = useRef(onClose);
   useEffect(() => {
     onCloseRef.current = onClose;

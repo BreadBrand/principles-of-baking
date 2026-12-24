@@ -55,7 +55,7 @@ Everything goes through a REST API proxied at `/api/*`. `firebase.ts` only calls
 
 Recipes have no update endpoint (no PUT/PATCH), so editing a recipe needs the backend built first; posts do have one (`PUT /api/posts/{id}`).
 
-The backend also serves `GET /api/preview/blog` and `GET /api/preview/blog/{slug}` (metadata HTML for link-preview bots, routed by Caddy) and `GET /sitemap.xml`. The frontend never calls them.
+The backend also serves `GET /api/preview/blog`, `GET /api/preview/blog/{slug}` and `GET /api/preview/recipes/{id}` (metadata HTML for link-preview bots; Caddy sends bots on `/blog/*` and `/tab/recipes/{id}` there) and `GET /sitemap.xml`. The frontend never calls them.
 
 ### Auth
 `AuthContext` wraps Firebase's `onAuthStateChanged`; `user` is `undefined` (loading) → `null` (logged out) → `User` (logged in). Endpoints that mutate data require the Firebase ID token; `GET /api/recipes` does not.

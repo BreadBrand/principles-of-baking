@@ -1,8 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 
 interface ToastItem {
-  // Stable React key. Keyed by position, a later toast re-renders into an
-  // earlier toast's node, and the aria-live container announces it again.
   id: number;
   message: string;
   type?: "success" | "error" | "info" | "warning";

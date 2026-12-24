@@ -2,8 +2,6 @@ import { buildRecipeShareUrl, canUseWebShare, copyText, shareOrCopyLink, ShareEn
 
 const data = { url: "https://bread-machine.dev/tab/recipes/abc", title: "Ciabatta" };
 
-// makeEnv replaces document.execCommand; put the original back after each
-// test so the stub does not leak into other tests in this worker.
 const originalExecCommand = Object.getOwnPropertyDescriptor(document, "execCommand");
 
 afterEach(() => {

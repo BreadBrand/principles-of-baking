@@ -15,13 +15,11 @@
   flex: 1;
 }
 
-/* Title and share button share the rule under the title. */
 .recipeTitleRow {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.5rem 0.75rem;
-  /* Room for the 44px button when the title is a single line. */
   padding-bottom: 0.5rem;
   border-bottom: 1px solid rgba(var(--accent-color-rgb), 0.25);
   margin-top: 1rem;
