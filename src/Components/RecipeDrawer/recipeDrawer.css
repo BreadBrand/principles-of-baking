@@ -2,8 +2,6 @@
   position: fixed;
   top: 0;
   left: -260px;
-  /* 100vh is the viewport with the browser bars hidden, so on phones the
-     bottom of the drawer (and the close button) fell off screen. */
   height: 100vh;
   height: 100dvh;
   width: 260px;

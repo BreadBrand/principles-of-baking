@@ -31,7 +31,6 @@ const ShareLinkButton = ({ recipeId, title }: ShareLinkButtonProps) => {
       : intl.formatMessage({ id: "shareLink.copy", defaultMessage: "Copy link" });
   const icon = status === "copied" ? "copied" : canShare ? "share" : "link";
 
-  // On phones the button is icon-only, so confirm each copy where it is easy to see.
   const handleClick = async () => {
     if (await share() === "copied") addToast(copiedMessage, "success");
   };
@@ -42,7 +41,6 @@ const ShareLinkButton = ({ recipeId, title }: ShareLinkButtonProps) => {
         type="button"
         className={`shareLinkButton${status === "copied" ? " copied" : ""}`}
         onClick={handleClick}
-        // Not disabled: disabling the focused button would drop focus to <body>.
         aria-disabled={loading}
       >
         <svg className="shareLinkIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

@@ -32,27 +32,24 @@ const RecipeDrawer = ({
     closeRecipeDrawer();
   };
 
-  // The open state lives in DrawerContext, which outlives this component:
-  // close the drawer when the explorer unmounts (e.g. navigating away from
-  // /tab), so it doesn't reappear, scroll-locked, on return.
-  useEffect(() => closeRecipeDrawer, [closeRecipeDrawer]);
+  useEffect(() => {
+    return function closeDrawerWhenExplorerUnmounts() {
+      closeRecipeDrawer();
+    };
+  }, [closeRecipeDrawer]);
 
-  // Stop the page behind the open drawer from scrolling, including the scroll
-  // that chains to it when the recipe list hits its top or bottom.
   useEffect(() => {
     if (!isRecipeDrawerOpen) return;
     const root = document.documentElement;
-    const previous = root.style.overflow;
+    const previousOverflow = root.style.overflow;
     root.style.overflow = "hidden";
-    return () => {
-      root.style.overflow = previous;
+    return function restorePageScroll() {
+      root.style.overflow = previousOverflow;
     };
   }, [isRecipeDrawerOpen]);
 
   const showCount = filteredRecipes.length > 0 && filteredRecipes.length < totalRecipes;
 
-  // Portaled to <body>: #main-content has a view-transition-name, which makes it
-  // a stacking context, so a drawer inside it is painted under the fixed header.
   return createPortal(
     <>
       <div

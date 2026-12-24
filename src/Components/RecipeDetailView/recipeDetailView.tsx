@@ -13,7 +13,6 @@ import "./recipeDetailView.css";
 
 type RecipeDetailViewProps = {
   recipe: Recipe | null;
-  // Off in the scaler: its recipe is a scaled copy, and the link would open the original.
   shareable?: boolean;
 };
 
